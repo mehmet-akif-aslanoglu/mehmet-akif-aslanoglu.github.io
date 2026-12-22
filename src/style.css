@@ -35,6 +35,7 @@ body {
   font-size: 18px;
   font-variant-numeric: tabular-nums;
   line-height: 1.55;
+  overflow-wrap: break-word; /* bei sehr großer Schrift, sonst ragen lange Wörter hinaus */
 }
 
 h1,
@@ -85,6 +86,7 @@ button {
   background: none;
   font-family: inherit;
   font-size: inherit;
+  line-height: inherit;
   cursor: pointer;
 }
 
@@ -251,15 +253,14 @@ figcaption {
   border-width: 0 1px;
 }
 
-/* Der Strich steht in der Mitte des passenden Feldes. */
+/* Der Strich steht in der Mitte des passenden Feldes. Als Rahmen bleibt er im Kontrastmodus sichtbar. */
 .balken::after {
   content: '';
   position: absolute;
   top: -5px;
   bottom: -5px;
-  width: 4px;
   margin-left: -2px;
-  background: var(--schwarz);
+  border-left: 4px solid var(--schwarz);
 }
 
 .uebung::after {
@@ -292,6 +293,7 @@ figcaption {
     linear-gradient(to right, var(--raster-fein) 1px, var(--papier) 1px) 0 0 / var(--mm) 100%,
     linear-gradient(to bottom, var(--raster-fein) 1px, var(--papier) 1px) 0 0 / 100% var(--mm);
   background-blend-mode: darken;
+  forced-color-adjust: none; /* sonst läge die schwarze Kurve im Kontrastmodus auf Schwarz */
 }
 
 .ekg-papier canvas {
@@ -481,6 +483,17 @@ footer p {
   }
 }
 
+/*
+  20em sind 320px, bei größer eingestellter Schrift entsprechend mehr.
+  Darunter braucht das Register zwei Zeilen und bleibt darum nicht mehr stehen.
+*/
+@media screen and (width < 20em) {
+  .register {
+    position: static;
+    flex-wrap: wrap;
+  }
+}
+
 /* Druck: ein Lebenslauf auf A4, Vorder- und Rückseite */
 
 @page {
@@ -579,17 +592,12 @@ footer p {
     width: calc(180 * var(--mm));
     transform: scale(0.945);
     transform-origin: top left;
+    print-color-adjust: exact; /* sonst lassen Browser den Hintergrund beim Drucken weg */
   }
 
   .ekg-leiste {
     width: auto;
     margin-top: 0;
-  }
-
-  /* Browser lassen Hintergründe beim Drucken sonst weg. */
-  .ekg-papier,
-  .balken {
-    print-color-adjust: exact;
   }
 
   /* Kein Eintrag wird über zwei Seiten zerrissen. */
