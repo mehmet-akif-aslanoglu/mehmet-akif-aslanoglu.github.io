@@ -304,9 +304,14 @@ article > p {
   accent-color: var(--blau);
 }
 
-/* Platz für drei Ziffern, sonst rutscht der Knopf beim Ziehen hin und her. */
+/* Platz für drei Ziffern und für „Anhalten“, sonst wackelt die Leiste beim Bedienen. */
 .ekg-regler output {
   min-width: 4em;
+}
+
+.ekg-leiste button {
+  min-width: 4.2em;
+  text-align: left;
 }
 
 .ekg-hinweis {

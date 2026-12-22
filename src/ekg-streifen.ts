@@ -1,0 +1,227 @@
+// Schreibt die EKG-Kurve auf das Papier und verbindet sie mit Regler und Knopf.
+
+import { schlagabstand, spannung } from './ekg.ts';
+
+// Maße auf dem Papier in Millimetern
+const MM_PRO_SEKUNDE = 25;
+const MM_PRO_MILLIVOLT = 10;
+const PAPIERHOEHE = 30;
+const NULLLINIE = 10; // Abstand zum unteren Rand
+const KURVENBEGINN = 13; // links davon steht die Eichzacke
+const LUECKE = 8; // leeres Papier vor der Schreibspitze
+const EICHZACKE = [
+  [0, 0],
+  [3, 0],
+  [3, 10],
+  [8, 10],
+  [8, 0],
+  [11, 0],
+];
+
+const LINIENBREITE = 1.8; // in Pixeln
+const GROESSTER_SCHRITT = 0.2; // in Pixeln, ab 0,5 werden die R-Zacken sichtbar verschieden hoch
+const LAENGSTER_ZEITSCHRITT = 0.05; // in Sekunden
+const ANFANG_IM_SCHLAG = 0.6; // ein volles Papier beginnt in der Ruhe zwischen T- und P-Welle
+
+/** Schreibt die Kurve wie ein EKG-Gerät von links nach rechts. */
+class Schreiber {
+  herzfrequenz = 72; // vom Regler
+  angehalten = false; // vom Knopf
+  imBild = false;
+
+  private kontext: CanvasRenderingContext2D;
+  private papierbreite = 0;
+  private groessterSchritt = 0;
+
+  private spitze = 0; // Abstand der Schreibspitze zum linken Rand
+  private seitR = 0; // Sekunden seit der letzten R-Zacke
+  private frequenzImSchlag = 72; // wechselt nur an einer R-Zacke, sonst springt die Kurve
+
+  private letztesBild = 0; // Zeitpunkt in Millisekunden
+  private naechstesBild = 0; // Nummer, unter der das Bild beim Browser bestellt ist
+
+  constructor(kontext: CanvasRenderingContext2D) {
+    this.kontext = kontext;
+  }
+
+  /** Stellt das Canvas auf die Größe des Papiers ein und beschreibt es neu. */
+  richteEin(): void {
+    const canvas = this.kontext.canvas;
+    const { width, height } = canvas.getBoundingClientRect();
+    const mm = height / PAPIERHOEHE;
+    canvas.width = Math.round(width * devicePixelRatio);
+    canvas.height = Math.round(height * devicePixelRatio);
+
+    // Ab jetzt zählt das Canvas in Millimetern: x ab dem linken Rand, y von der Nulllinie nach oben.
+    const massstab = mm * devicePixelRatio;
+    this.kontext.setTransform(massstab, 0, 0, -massstab, 0, (PAPIERHOEHE - NULLLINIE) * massstab);
+    this.kontext.lineWidth = LINIENBREITE / mm;
+    this.kontext.lineJoin = 'round';
+    this.kontext.lineCap = 'round';
+
+    this.papierbreite = width / mm;
+    this.groessterSchritt = GROESSTER_SCHRITT / mm;
+    this.beschreibeGanz();
+  }
+
+  /** Schreibt das ganze Papier auf einmal voll. */
+  beschreibeGanz(): void {
+    this.loesche(0, this.papierbreite + 1);
+    this.zeichneEichzacke();
+    this.spitze = KURVENBEGINN;
+    this.frequenzImSchlag = this.herzfrequenz;
+    this.seitR = ANFANG_IM_SCHLAG * schlagabstand(this.herzfrequenz);
+    this.schreibeBis(this.papierbreite);
+  }
+
+  /** Läuft nur, solange der Streifen zu sehen und nicht angehalten ist. */
+  starteOderStoppe(): void {
+    cancelAnimationFrame(this.naechstesBild); // damit nie zwei Schleifen gleichzeitig laufen
+    if (this.imBild && !this.angehalten) {
+      this.naechstesBild = requestAnimationFrame(this.zeichneBild);
+    }
+  }
+
+  // Als Pfeilfunktion, damit `this` erhalten bleibt, wenn der Browser sie aufruft.
+  private zeichneBild = (jetzt: number): void => {
+    // Nach einer Pause ist viel Zeit vergangen. Ohne die Grenze würde die Spitze springen.
+    const sekunden = Math.min((jetzt - this.letztesBild) / 1000, LAENGSTER_ZEITSCHRITT);
+    this.letztesBild = jetzt;
+    this.schreibeWeiter(sekunden);
+    this.naechstesBild = requestAnimationFrame(this.zeichneBild);
+  };
+
+  private schreibeWeiter(sekunden: number): void {
+    if (this.spitze >= this.papierbreite) {
+      this.spitze = KURVENBEGINN;
+      this.loesche(KURVENBEGINN, KURVENBEGINN + LUECKE);
+    }
+    const ziel = this.spitze + sekunden * MM_PRO_SEKUNDE;
+    // Gelöscht wird weit vor der Spitze. Direkt an der Spitze bekäme die Linie Kerben.
+    this.loesche(this.spitze + LUECKE, ziel + LUECKE);
+    this.schreibeBis(ziel);
+  }
+
+  private schreibeBis(ziel: number): void {
+    const strecke = ziel - this.spitze;
+    const schritte = Math.ceil(strecke / this.groessterSchritt);
+
+    this.kontext.beginPath();
+    this.kontext.moveTo(this.spitze, this.ausschlag());
+    for (let i = 0; i < schritte; i++) {
+      this.spitze += strecke / schritte;
+      this.lassZeitVergehen(strecke / schritte / MM_PRO_SEKUNDE);
+      this.kontext.lineTo(this.spitze, this.ausschlag());
+    }
+    this.kontext.stroke();
+  }
+
+  private lassZeitVergehen(sekunden: number): void {
+    this.seitR += sekunden;
+    const abstandRR = schlagabstand(this.frequenzImSchlag);
+    if (this.seitR >= abstandRR) {
+      this.seitR -= abstandRR;
+      this.frequenzImSchlag = this.herzfrequenz;
+    }
+  }
+
+  private ausschlag(): number {
+    return spannung(this.seitR, this.frequenzImSchlag) * MM_PRO_MILLIVOLT;
+  }
+
+  private zeichneEichzacke(): void {
+    this.kontext.beginPath();
+    for (const [x, hoehe] of EICHZACKE) {
+      this.kontext.lineTo(x, hoehe);
+    }
+    this.kontext.stroke();
+  }
+
+  /** Beginnt 1 mm weiter links, sonst bleiben am Rand halb gelöschte Pixel stehen. */
+  private loesche(von: number, bis: number): void {
+    this.kontext.clearRect(von - 1, -NULLLINIE, bis - von + 1, PAPIERHOEHE);
+  }
+}
+
+/** Holt ein Element, das in index.html stehen muss. */
+function finde<T extends HTMLElement>(auswahl: string): T {
+  const element = document.querySelector<T>(auswahl);
+  if (!element) {
+    throw new Error(`${auswahl} fehlt in index.html`);
+  }
+  return element;
+}
+
+/**
+ * Rundet --mm auf ganze Bildschirmpunkte ab. Bei 125 % Skalierung in Windows
+ * wären es sonst 6,25 Punkte, und das Raster würde ungleichmäßig.
+ */
+function rundeMillimeter(papier: HTMLElement): void {
+  const ausCss = getComputedStyle(document.documentElement).getPropertyValue('--mm');
+  const punkte = Math.floor(parseFloat(ausCss) * devicePixelRatio);
+  papier.style.setProperty('--mm', `${punkte / devicePixelRatio}px`);
+}
+
+function verbindeRegler(schreiber: Schreiber): void {
+  const canvas = finde<HTMLCanvasElement>('#ekg-kurve');
+  const regler = finde<HTMLInputElement>('#herzfrequenz');
+  const anzeige = finde<HTMLOutputElement>('#herzfrequenz-anzeige');
+
+  const uebernimmWert = (): void => {
+    schreiber.herzfrequenz = regler.valueAsNumber;
+    anzeige.textContent = `${regler.value}/min`;
+    canvas.ariaLabel = `Synthetisches EKG, Ableitung II, ${regler.value} Schläge pro Minute`;
+  };
+
+  uebernimmWert(); // Firefox stellt den Regler nach dem Neuladen wieder her.
+  regler.addEventListener('input', () => {
+    uebernimmWert();
+    if (schreiber.angehalten) {
+      schreiber.beschreibeGanz(); // sonst passt die stehende Kurve nicht zur Anzeige
+    }
+  });
+}
+
+function verbindeKnopf(schreiber: Schreiber): void {
+  const knopf = finde<HTMLButtonElement>('#ekg-knopf');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    schreiber.angehalten = true;
+    knopf.textContent = 'Starten';
+  }
+
+  knopf.addEventListener('click', () => {
+    schreiber.angehalten = !schreiber.angehalten;
+    knopf.textContent = schreiber.angehalten ? 'Weiter' : 'Anhalten';
+    schreiber.starteOderStoppe();
+  });
+}
+
+function beobachtePapier(schreiber: Schreiber): void {
+  const papier = finde<HTMLElement>('.ekg-papier');
+
+  rundeMillimeter(papier);
+  window.addEventListener('resize', () => rundeMillimeter(papier));
+
+  // Beide Beobachter melden sich auch gleich nach dem Start einmal.
+  const groesse = new ResizeObserver(() => schreiber.richteEin());
+  const sichtbarkeit = new IntersectionObserver((meldungen) => {
+    for (const meldung of meldungen) {
+      schreiber.imBild = meldung.isIntersecting;
+    }
+    schreiber.starteOderStoppe();
+  });
+  groesse.observe(papier);
+  sichtbarkeit.observe(papier);
+}
+
+export function starteEkg(): void {
+  const kontext = finde<HTMLCanvasElement>('#ekg-kurve').getContext('2d');
+  if (!kontext) {
+    return;
+  }
+  const schreiber = new Schreiber(kontext);
+  verbindeRegler(schreiber);
+  verbindeKnopf(schreiber);
+  beobachtePapier(schreiber);
+}
