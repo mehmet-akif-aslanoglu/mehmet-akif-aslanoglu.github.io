@@ -204,7 +204,8 @@ article + article {
   margin-top: 56px;
 }
 
-article > p {
+article > p,
+.inhalt > p {
   margin-top: 16px;
 }
 
@@ -223,6 +224,163 @@ figcaption {
   margin-top: 8px;
   color: var(--grau);
   font-size: 1rem;
+}
+
+/*
+  Schublade: Die Projekte stehen als Akten hintereinander, gebaut in schublade.ts.
+  --platz ist 0 für die vorderste Akte, --spalte ist der feste Platz des Reiters.
+*/
+@media screen {
+  .schublade {
+    --reiter: 2.75rem; /* Höhe der Reiter, groß genug für den Finger */
+    --stufe: 14px; /* so viel schaut jede Akte über die davor hinaus */
+    margin: 28px -28px 0;
+    padding: 20px 20px 0;
+    background: var(--karton-dunkel);
+    isolation: isolate; /* Die Akten bleiben immer unter dem Register. */
+  }
+
+  .fach {
+    position: relative;
+    padding-top: calc(2 * var(--stufe));
+    /* Nach unten verschwinden die Akten in der Schublade, nach oben kann man sie herausziehen. */
+    clip-path: inset(-9999px -20px 0);
+  }
+
+  .akte {
+    position: absolute;
+    top: calc((2 - var(--platz)) * var(--stufe));
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(10 - var(--platz));
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    scroll-margin-top: 48px;
+    cursor: pointer;
+  }
+
+  .akte + .akte {
+    margin: 0;
+  }
+
+  /* Die vorderste bestimmt, wie hoch die Schublade ist. */
+  .akte.vorne {
+    position: relative;
+    top: 0;
+    cursor: auto;
+  }
+
+  .reiter {
+    --breite: min(100% / 3, 14rem);
+    flex: none;
+    position: relative; /* liegt über der Oberkante der Akte */
+    width: calc(var(--breite) - 6px);
+    height: var(--reiter);
+    margin: 0 0 -1px calc(var(--spalte) * var(--breite));
+    padding: 0 14px;
+    overflow: hidden;
+    border: 1px solid var(--grau);
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    background: var(--karton);
+    color: var(--schwarz);
+    font-size: 1.05rem;
+    font-weight: 400;
+    text-align: left;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .reiter:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .inhalt {
+    flex: 1;
+    min-height: 0;
+    padding: 32px 36px 40px;
+    overflow: hidden;
+    border: 1px solid var(--grau);
+    border-bottom: 0;
+    background: var(--karton);
+  }
+
+  .vorne .reiter,
+  .vorne .inhalt {
+    background: var(--papier);
+  }
+
+  .vorne .reiter {
+    font-weight: 600;
+    cursor: auto;
+  }
+
+  /* Vorderseite der Schublade mit Griff, etwas breiter als das Fach */
+  .blende {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    height: 60px;
+    margin: 0 -32px;
+    border: 1px solid var(--grau);
+    background: var(--karton-dunkel);
+  }
+
+  .blende::before {
+    content: '';
+    width: 120px;
+    height: 12px;
+    border: 1px solid var(--grau);
+    border-radius: 6px;
+    background: var(--karton);
+  }
+}
+
+/* Beim Herausziehen bleibt die Akte weiß und wird erst dunkler, wenn sie oben ist (--warten aus schublade.ts). */
+@media screen {
+  .akte:not(.vorne) .reiter,
+  .akte:not(.vorne) .inhalt {
+    transition: background-color 0.1s var(--warten, 0ms);
+  }
+}
+
+@media screen and (hover: hover) {
+  .akte:not(.vorne):hover .reiter {
+    text-decoration: underline;
+  }
+}
+
+@media screen and (max-width: 699px) {
+  .schublade {
+    margin: 20px -18px 0;
+    padding: 14px 8px 0;
+  }
+
+  .reiter {
+    padding: 0 10px;
+    font-size: 1rem;
+  }
+
+  .inhalt {
+    padding: 22px 14px 28px;
+  }
+
+  .blende {
+    height: 48px;
+    margin: 0 -8px;
+    border-inline: 0;
+  }
+}
+
+@media print {
+  .reiter,
+  .blende {
+    display: none;
+  }
 }
 
 /* Laborbogen */
@@ -545,7 +703,8 @@ footer p {
   .blatt .felder,
   .labor,
   article,
-  article > p {
+  article > p,
+  .inhalt > p {
     max-width: none;
     margin-top: 3mm;
   }
