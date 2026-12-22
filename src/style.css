@@ -316,8 +316,9 @@ figcaption {
 .ekg-regler input {
   width: 150px;
   min-width: 0;
-  height: 24px;
-  margin: 0;
+  position: relative; /* liegt über der Zeile darunter, sonst fehlt unten Tippfläche */
+  height: 44px; /* groß genug für den Finger */
+  margin: -10px 0; /* die Leiste bleibt trotzdem so niedrig wie die Schrift */
   accent-color: var(--blau);
 }
 
@@ -328,6 +329,8 @@ figcaption {
 
 .ekg-leiste button {
   min-width: 4.2em;
+  margin: -10px 0;
+  padding: 10px 0; /* Tippfläche wie beim Regler */
   text-align: left;
 }
 
