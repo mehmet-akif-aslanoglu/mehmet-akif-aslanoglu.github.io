@@ -23,6 +23,7 @@ const ANFANG_IM_SCHLAG = 0.6; // ein volles Papier beginnt in der Ruhe zwischen 
 class Schreiber {
   herzfrequenz = 72; // vom Regler
   angehalten = false; // vom Knopf
+  eingefroren = false; // mitten im Lauf angehalten, das Bild bleibt genau so stehen
   imBild = false;
 
   private kontext: CanvasRenderingContext2D;
@@ -159,10 +160,11 @@ function rundeMillimeter(papier: HTMLElement): void {
   papier.style.setProperty('--mm', `${punkte / devicePixelRatio}px`);
 }
 
-function verbindeRegler(schreiber: Schreiber): void {
+function verbindeReglerUndKnopf(schreiber: Schreiber): void {
   const canvas = finde<HTMLCanvasElement>('#ekg-kurve');
   const regler = finde<HTMLInputElement>('#herzfrequenz');
   const anzeige = finde<HTMLOutputElement>('#herzfrequenz-anzeige');
+  const knopf = finde<HTMLButtonElement>('#ekg-knopf');
 
   const uebernimmWert = (): void => {
     schreiber.herzfrequenz = regler.valueAsNumber;
@@ -172,15 +174,14 @@ function verbindeRegler(schreiber: Schreiber): void {
 
   uebernimmWert(); // Firefox stellt den Regler nach dem Neuladen wieder her.
   regler.addEventListener('input', () => {
+    if (schreiber.eingefroren) {
+      return; // der neue Wert gilt erst ab „Weiter“
+    }
     uebernimmWert();
     if (schreiber.angehalten) {
-      schreiber.legePapierEin(); // sonst passt die stehende Kurve nicht zur Anzeige
+      schreiber.legePapierEin(); // noch nie gestartet: Die stehende Kurve soll zur Anzeige passen.
     }
   });
-}
-
-function verbindeKnopf(schreiber: Schreiber): void {
-  const knopf = finde<HTMLButtonElement>('#ekg-knopf');
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     schreiber.angehalten = true;
@@ -189,6 +190,10 @@ function verbindeKnopf(schreiber: Schreiber): void {
 
   knopf.addEventListener('click', () => {
     schreiber.angehalten = !schreiber.angehalten;
+    schreiber.eingefroren = schreiber.angehalten;
+    if (!schreiber.angehalten) {
+      uebernimmWert();
+    }
     knopf.textContent = schreiber.angehalten ? 'Weiter' : 'Anhalten';
     schreiber.starteOderStoppe();
   });
@@ -226,8 +231,7 @@ export function starteEkg(): void {
     return;
   }
   const schreiber = new Schreiber(kontext);
-  verbindeRegler(schreiber);
-  verbindeKnopf(schreiber);
+  verbindeReglerUndKnopf(schreiber);
   beobachtePapier(schreiber);
   bereiteDruckVor(schreiber);
 }
