@@ -72,6 +72,17 @@ strong {
   font-weight: 600;
 }
 
+p,
+dd,
+figcaption {
+  text-wrap: pretty; /* kein einzelnes Wort in der letzten Zeile */
+}
+
+/* Bleibt beisammen und rutscht als Ganzes in die nächste Zeile, wenn der Platz nicht reicht. */
+.zusammen {
+  display: inline-block;
+}
+
 a,
 button {
   color: var(--blau);
@@ -95,6 +106,18 @@ button {
   outline-offset: 3px;
 }
 
+/* Nur mit der Maus. Am Handy bliebe die dickere Linie nach dem Antippen stehen. */
+@media (hover: hover) {
+  a:hover,
+  button:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .register a:hover {
+    text-decoration: underline;
+  }
+}
+
 /* Blätter */
 
 .blatt {
@@ -107,7 +130,6 @@ button {
 .blatt > p {
   max-width: 38em;
   margin-top: 18px;
-  text-wrap: pretty; /* kein einzelnes Wort in der letzten Zeile */
 }
 
 /* Zwischenüberschrift auf einem Blatt, gebraucht für die Freizeit */
@@ -191,7 +213,7 @@ figure {
 
 figure img {
   display: block;
-  max-width: 100%;
+  width: 100%;
   height: auto;
   border: 1px solid var(--linie);
 }
@@ -275,6 +297,14 @@ figcaption {
   left: 83.33%;
 }
 
+/* Der Satz unter der Tabelle ist eine Erklärung wie der Satz unter einem Bild. */
+.labor + p {
+  max-width: none;
+  margin-top: 12px;
+  color: var(--grau);
+  font-size: 1rem;
+}
+
 /* EKG-Streifen */
 
 .ekg {
@@ -286,7 +316,9 @@ figcaption {
   An jeder Stelle gilt die dunkelste Farbe. Mit durchsichtigen Mustern würde das Raster im PDF grau.
 */
 .ekg-papier {
+  box-sizing: content-box;
   height: calc(30 * var(--mm));
+  border-bottom: 1px solid var(--raster-stark); /* die letzte Linie, sonst hört das Papier im Weißen auf */
   background:
     linear-gradient(to right, var(--raster-stark) 1px, var(--papier) 1px) 0 0 / calc(5 * var(--mm)) 100%,
     linear-gradient(to bottom, var(--raster-stark) 1px, var(--papier) 1px) 0 0 / 100% calc(5 * var(--mm)),

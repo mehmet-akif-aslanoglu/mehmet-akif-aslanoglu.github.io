@@ -43,7 +43,9 @@
     <!-- Kopfblatt -->
     <header class="blatt kopfblatt" id="ueber-mich">
       <h1>Mehmet Akif Aslanoglu</h1>
-      <p class="untertitel">Medizininformatik, HTL Spengergasse Wien</p>
+      <p class="untertitel">
+        Medizininformatik, <span class="zusammen">HTL Spengergasse Wien</span>
+      </p>
       <dl class="felder">
         <div>
           <dt>Vorstellungsgrund</dt>
@@ -86,7 +88,7 @@
     <main>
       <!-- Anamnese -->
       <section class="blatt">
-        <h2>Anamnese: über mich</h2>
+        <h2>Anamnese: <span class="zusammen">über mich</span></h2>
         <p>
           Ich bin im vierten Jahrgang der HTL Spengergasse und lerne Medizininformatik. Am liebsten
           arbeite ich dort, wo aus medizinischen Daten etwas Brauchbares wird: ein Laborwert, den
@@ -117,7 +119,7 @@
 
       <!-- Verlauf -->
       <section class="blatt" id="werdegang">
-        <h2>Verlauf: mein Werdegang</h2>
+        <h2>Verlauf: <span class="zusammen">mein Werdegang</span></h2>
         <dl class="felder verlauf">
           <div>
             <dt>Schuljahr 2026/27</dt>
@@ -152,7 +154,7 @@
 
       <!-- Befunde -->
       <section class="blatt" id="projekte">
-        <h2>Befunde: meine Projekte</h2>
+        <h2>Befunde: <span class="zusammen">meine Projekte</span></h2>
 
         <article id="priodrop">
           <h3>PrioDrop: Blutprodukte nach Dringlichkeit zuteilen</h3>
@@ -194,13 +196,22 @@
             </div>
           </dl>
           <figure>
-            <img
-              src="/bilder/priodrop-offene-auftraege.webp"
-              width="1600"
-              height="1000"
-              alt="PrioDrop, Ansicht „Offene Aufträge“: links eine Liste mit drei Fällen, rechts Krankenhaus A mit Score 59,8 neben Krankenhaus B mit Score 59,4, darunter die Begründung und zwei Knöpfe zum Zuteilen."
-              loading="lazy"
-            />
+            <!-- Am Handy wäre das große Bild zu klein zum Lesen, darum gibt es dort ein eigenes. -->
+            <picture>
+              <source
+                media="(max-width: 699px)"
+                srcset="/bilder/priodrop-offene-auftraege-handy.webp"
+                width="1136"
+                height="1112"
+              />
+              <img
+                src="/bilder/priodrop-offene-auftraege.webp"
+                width="1840"
+                height="1380"
+                alt="PrioDrop, Ansicht „Offene Aufträge“: Krankenhaus A mit Score 59,8 neben Krankenhaus B mit Score 59,4, darunter die einzelnen Bewertungen."
+                loading="lazy"
+              />
+            </picture>
             <figcaption>
               Ein Fall mit erfundenen Testdaten: Die beiden Scores liegen 0,4 Punkte auseinander,
               also entscheidet der Chefarzt.
@@ -247,21 +258,32 @@
             </div>
           </dl>
           <figure>
-            <img
-              src="/bilder/labexplain-startseite.webp"
-              width="560"
-              height="339"
-              alt="LabExplain, Startseite: Überschrift „Laborwerte. Endlich verständlich.“, darunter ein Satz über die App und die Knöpfe „Laborwerte ansehen“ und „Über uns“."
-              loading="lazy"
-            />
-            <figcaption>Die Startseite von LabExplain.</figcaption>
+            <picture>
+              <source
+                media="(max-width: 699px)"
+                srcset="/bilder/labexplain-faq-handy.webp"
+                width="1200"
+                height="1383"
+              />
+              <img
+                src="/bilder/labexplain-faq.webp"
+                width="1920"
+                height="710"
+                alt="LabExplain, häufige Fragen: Aufgeklappt ist „Mein Wert liegt außerhalb des Referenzbereichs. Bin ich krank?“. Die Antwort beginnt mit „Nicht zwingend“ und verweist für die Beurteilung an einen Arzt."
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>
+              Eine Antwort aus LabExplain: Ein Wert außerhalb des Referenzbereichs heißt noch nicht,
+              dass man krank ist.
+            </figcaption>
           </figure>
         </article>
       </section>
 
       <!-- Labor -->
       <section class="blatt" id="skills">
-        <h2>Labor: meine Skills</h2>
+        <h2>Labor: <span class="zusammen">meine Skills</span></h2>
         <table class="labor">
           <thead>
             <tr>
@@ -402,14 +424,17 @@
 
       <!-- Notfallkontakt -->
       <section class="blatt" id="kontakt">
-        <h2>Notfallkontakt: so erreicht man mich</h2>
+        <h2>Notfallkontakt: <span class="zusammen">so erreicht man mich</span></h2>
         <p><a href="https://github.com/salas1907">GitHub</a></p>
       </section>
     </main>
 
     <!-- Fußzeile -->
     <footer>
-      <p>Offenlegung gemäß §&nbsp;25 Mediengesetz: Mehmet Akif Aslanoglu, Wien.</p>
+      <p>
+        Offenlegung gemäß §&nbsp;25 Mediengesetz:
+        <span class="zusammen">Mehmet Akif Aslanoglu, Wien.</span>
+      </p>
       <p>
         Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Sie liegt bei GitHub
         Pages. GitHub speichert dabei IP-Adressen aus Sicherheitsgründen.
