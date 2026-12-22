@@ -1,1 +1,3 @@
-// Startet das EKG und das Register, sobald es sie gibt.
+import { starteRegister } from './register.ts';
+
+starteRegister();

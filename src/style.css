@@ -1,20 +1,456 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 
+:root {
+  --karton: #CBD8DF;        /* Hintergrund, der Aktendeckel */
+  --karton-dunkel: #B4C5CE; /* inaktive Registerkarten */
+  --papier: #FFFFFF;        /* Blätter */
+  --schwarz: #000000;       /* Text, EKG-Linie, Linien zwischen Gruppen */
+  --grau: #46525A;          /* Feldnamen, Zeiträume, Nebentext */
+  --linie: #C9D1D6;         /* feine Linien in Feldern und Tabelle */
+  --raster-fein: #F9DAD6;   /* EKG-Papier, jeder Millimeter */
+  --raster-stark: #EFA9A1;  /* EKG-Papier, alle 5 Millimeter */
+  --blau: #1D3EA6;          /* nur für Klickbares, wie Kugelschreiber */
+  --mm: 5px;                /* 1 mm auf dem EKG-Papier, bis 700 px Breite 4px */
+  --blattbreite: 1032px;
+}
+
+/* Grundlagen */
+
+* {
+  box-sizing: border-box;
+}
+
+/* So viel Platz bleibt oben frei, wenn man zu einem Abschnitt springt. */
+html {
+  scroll-padding-top: 40px;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  padding: 26px 18px;
-  font: 400 18px / 1.55 'Atkinson Hyperlegible Next Variable', sans-serif;
+  padding: 40px 0;
+  background: var(--karton);
+  color: var(--schwarz);
+  font-family: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
 }
 
 h1 {
-  margin: 0 0 12px;
   font-size: clamp(2.5rem, 6.4vw, 4.9rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.025em;
 }
 
-p {
-  margin: 0;
+h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a,
+button {
+  color: var(--blau);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blau);
+  outline-offset: 3px;
+}
+
+/* Blätter */
+
+.blatt {
+  width: min(var(--blattbreite), 100% - 48px);
+  margin: 0 auto 30px;
+  padding: 48px 56px;
+  background: var(--papier);
+}
+
+.blatt > p {
+  max-width: 38em;
+  margin-top: 18px;
+  text-wrap: pretty; /* kein einzelnes Wort in der letzten Zeile */
+}
+
+/* Zwischenüberschrift auf einem Blatt, gebraucht für die Freizeit */
+.blatt > h3 {
+  margin-top: 44px;
+}
+
+.kopfblatt {
+  padding: 40px 56px;
+}
+
+.kopfblatt .untertitel {
+  margin-top: 14px;
   font-size: 1.35rem;
+}
+
+.kopfblatt .felder {
+  margin-top: 26px;
+}
+
+.kopfblatt dd {
+  font-weight: 600;
+}
+
+/* Felder: links der Name, rechts der Wert */
+
+.felder {
+  margin-top: 22px;
+  border-top: 1px solid var(--schwarz);
+}
+
+h3 + .felder {
+  margin-top: 16px;
+}
+
+.felder > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.felder dt {
+  color: var(--grau);
+}
+
+.felder dd {
+  max-width: 38em;
+}
+
+.verlauf > div {
+  grid-template-columns: 13rem 1fr;
+}
+
+.verlauf strong {
+  display: block;
+}
+
+.verlauf a {
+  font-weight: inherit;
+}
+
+/* Befunde */
+
+article {
+  margin-top: 32px;
+  scroll-margin-top: 24px;
+}
+
+article + article {
+  margin-top: 56px;
+}
+
+article > p {
+  margin-top: 16px;
+}
+
+/* Laborbogen */
+
+.labor {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.labor tr {
+  border-bottom: 1px solid var(--linie);
+}
+
+/* Schwarze Linie unter dem Tabellenkopf und zwischen den Gruppen */
+.labor thead tr,
+.labor tbody:not(:last-child) tr:last-child {
+  border-bottom-color: var(--schwarz);
+}
+
+.labor th,
+.labor td {
+  padding: 9px 16px 9px 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.labor thead th {
+  color: var(--grau);
+}
+
+.labor th[scope='rowgroup'] {
+  padding-top: 24px;
+  font-weight: 600;
+}
+
+/* Drei gleich breite Felder. Das mittlere zeichnet die beiden Trennlinien. */
+.balken {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 12px;
+  border: 1px solid var(--grau);
+}
+
+.balken::before {
+  content: '';
+  position: absolute;
+  inset: 0 33.33%;
+  border: solid var(--linie);
+  border-width: 0 1px;
+}
+
+/* Der Strich steht in der Mitte des passenden Feldes. */
+.balken::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--schwarz);
+}
+
+.uebung::after {
+  left: 16.67%;
+}
+
+.ein-projekt::after {
+  left: 50%;
+}
+
+.mehrere-projekte::after {
+  left: 83.33%;
+}
+
+/* EKG-Streifen */
+
+.ekg {
+  margin-bottom: 35px;
+}
+
+/* Die starken Linien liegen über den feinen, beide wiederholen sich nach rechts und nach unten. */
+.ekg-papier {
+  height: calc(30 * var(--mm));
+  background:
+    linear-gradient(to right, var(--raster-stark) 1px, transparent 1px) 0 0 / calc(5 * var(--mm)) 100%,
+    linear-gradient(to bottom, var(--raster-stark) 1px, transparent 1px) 0 0 / 100% calc(5 * var(--mm)),
+    linear-gradient(to right, var(--raster-fein) 1px, transparent 1px) 0 0 / var(--mm) 100%,
+    linear-gradient(to bottom, var(--raster-fein) 1px, transparent 1px) 0 0 / 100% var(--mm),
+    var(--papier);
+}
+
+.ekg-papier canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ekg-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  align-items: center;
+  width: min(var(--blattbreite), 100% - 48px);
+  margin: 10px auto 0;
+  font-size: 1rem;
+}
+
+.ekg-regler {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.ekg-regler input {
+  width: 150px;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--blau);
+}
+
+/* Platz für drei Ziffern, sonst rutscht der Knopf beim Ziehen hin und her. */
+.ekg-regler output {
+  min-width: 4em;
+}
+
+.ekg-hinweis {
+  margin-left: auto;
+  color: var(--grau);
+}
+
+/* Register: rechts an den Blättern */
+
+.register {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  left: calc(50% + var(--blattbreite) / 2);
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  max-width: 144px;
+}
+
+.register a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 0 7px 7px 0;
+  background: var(--karton-dunkel);
+  color: var(--schwarz);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.register a[aria-current] {
+  background: var(--papier);
+  font-weight: 600;
+}
+
+/* Fußzeile */
+
+footer {
+  width: min(var(--blattbreite), 100% - 48px);
+  margin: 0 auto;
+  color: var(--grau);
+  font-size: 1rem;
+}
+
+footer p {
+  max-width: 38em;
+  margin-bottom: 6px;
+}
+
+/* Rechts ist kein Platz mehr: Das Register wandert als Leiste nach oben. */
+@media (width < 1330px) {
+  html {
+    scroll-padding-top: 58px;
+  }
+
+  body {
+    padding-top: 0;
+  }
+
+  .register {
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 4px;
+    max-width: none;
+    padding: 16px max(24px, (100% - var(--blattbreite)) / 2) 0;
+    background: var(--karton);
+  }
+
+  .register a {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 7px 7px 0 0;
+  }
+}
+
+/* Handy: Die Blätter gehen bis an den Rand, Namen stehen über den Werten. */
+@media (width < 700px) {
+  :root {
+    --mm: 4px;
+  }
+
+  .blatt {
+    width: 100%;
+    padding: 26px 18px;
+  }
+
+  .ekg-leiste,
+  footer {
+    width: calc(100% - 36px);
+  }
+
+  .ekg-hinweis {
+    margin-left: 0;
+  }
+
+  .register {
+    gap: 3px;
+    padding: 16px 6px 0;
+  }
+
+  .register a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 4px;
+    font-size: 0.9rem;
+  }
+
+  .felder > div {
+    display: block;
+  }
+
+  .labor,
+  .labor thead,
+  .labor tbody {
+    display: block;
+  }
+
+  /* Parameter und Ergebnis nebeneinander, der Nachweis darunter. */
+  .labor tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    padding: 9px 0;
+  }
+
+  .labor th,
+  .labor td {
+    padding: 0;
+  }
+
+  .labor th:nth-child(3),
+  .labor td:nth-child(3) {
+    display: none;
+  }
+
+  .labor th:nth-child(4),
+  .labor td:nth-child(4) {
+    grid-column: 1 / -1;
+    color: var(--grau);
+  }
 }
