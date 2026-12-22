@@ -7,16 +7,7 @@ const MM_PRO_SEKUNDE = 25;
 const MM_PRO_MILLIVOLT = 10;
 const PAPIERHOEHE = 30;
 const NULLLINIE = 10; // Abstand zum unteren Rand
-const KURVENBEGINN = 13; // links davon steht die Eichzacke
 const LUECKE = 8; // leeres Papier vor der Schreibspitze
-const EICHZACKE = [
-  [0, 0],
-  [3, 0],
-  [3, 10],
-  [8, 10],
-  [8, 0],
-  [11, 0],
-];
 
 // Papier für den Ausdruck, passend zu @media print in style.css
 const DRUCKBREITE = 180; // in Millimetern
@@ -82,8 +73,7 @@ class Schreiber {
 
   /** Schreibt das leere Papier auf einmal voll. */
   private beschreibeGanz(): void {
-    this.zeichneEichzacke();
-    this.spitze = KURVENBEGINN;
+    this.spitze = 0;
     this.frequenzImSchlag = this.herzfrequenz;
     this.seitR = ANFANG_IM_SCHLAG * schlagabstand(this.herzfrequenz);
     this.schreibeBis(this.papierbreite);
@@ -108,8 +98,8 @@ class Schreiber {
 
   private schreibeWeiter(sekunden: number): void {
     if (this.spitze >= this.papierbreite) {
-      this.spitze = KURVENBEGINN;
-      this.loesche(KURVENBEGINN, KURVENBEGINN + LUECKE);
+      this.spitze = 0;
+      this.loesche(0, LUECKE);
     }
     const ziel = this.spitze + sekunden * MM_PRO_SEKUNDE;
     // Gelöscht wird weit vor der Spitze. Direkt an der Spitze bekäme die Linie Kerben.
@@ -142,14 +132,6 @@ class Schreiber {
 
   private ausschlag(): number {
     return spannung(this.seitR, this.frequenzImSchlag) * MM_PRO_MILLIVOLT;
-  }
-
-  private zeichneEichzacke(): void {
-    this.kontext.beginPath();
-    for (const [x, hoehe] of EICHZACKE) {
-      this.kontext.lineTo(x, hoehe);
-    }
-    this.kontext.stroke();
   }
 
   /** Beginnt 1 mm weiter links, sonst bleiben am Rand halb gelöschte Pixel stehen. */

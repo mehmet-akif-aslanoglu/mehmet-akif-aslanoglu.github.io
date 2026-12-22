@@ -316,6 +316,7 @@ figcaption {
   An jeder Stelle gilt die dunkelste Farbe. Mit durchsichtigen Mustern würde das Raster im PDF grau.
 */
 .ekg-papier {
+  position: relative; /* liegt über dem Register, wenn man daran vorbeiscrollt */
   box-sizing: content-box;
   height: calc(30 * var(--mm));
   border-bottom: 1px solid var(--raster-stark); /* die letzte Linie, sonst hört das Papier im Weißen auf */
@@ -374,6 +375,13 @@ figcaption {
   color: var(--grau);
 }
 
+/* Neben dem Register braucht der Hinweis Abstand, sonst klebt er beim Scrollen an den Karten. */
+@media screen and (min-width: 1330px) {
+  .ekg-hinweis {
+    margin-right: 14px;
+  }
+}
+
 /* Register: rechts an den Blättern */
 
 .register {
@@ -381,10 +389,14 @@ figcaption {
   top: 56px;
   right: 0;
   left: calc(50% + var(--blattbreite) / 2);
-  z-index: 1;
   display: grid;
   gap: 6px;
   max-width: 144px;
+}
+
+/* Mit der Tastatur angesteuert kommt es nach vorn, sonst läge der Fokus unter dem EKG-Papier. */
+.register:has(:focus-visible) {
+  z-index: 1;
 }
 
 .register a {
@@ -434,6 +446,7 @@ footer p {
     position: sticky;
     top: 0;
     left: 0;
+    z-index: 1;
     display: flex;
     gap: 4px;
     max-width: none;
