@@ -585,6 +585,11 @@ footer p {
     max-width: none;
   }
 
+  /* Sonst klebt „Sommersemester 2026“ am Eintrag daneben. */
+  .verlauf > div {
+    grid-template-columns: 15rem 1fr;
+  }
+
   .felder > div,
   .labor th,
   .labor td {
