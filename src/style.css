@@ -389,7 +389,7 @@ footer p {
 }
 
 /* Rechts ist kein Platz mehr: Das Register wandert als Leiste nach oben. */
-@media screen and (width < 1330px) {
+@media screen and (max-width: 1329px) {
   html {
     scroll-padding-top: 58px;
   }
@@ -417,7 +417,7 @@ footer p {
 }
 
 /* Handy: Die Blätter gehen bis an den Rand, Namen stehen über den Werten. */
-@media screen and (width < 700px) {
+@media screen and (max-width: 699px) {
   :root {
     --mm: 4px;
   }
@@ -487,7 +487,7 @@ footer p {
   20em sind 320px, bei größer eingestellter Schrift entsprechend mehr.
   Darunter braucht das Register zwei Zeilen und bleibt darum nicht mehr stehen.
 */
-@media screen and (width < 20em) {
+@media screen and (max-width: 19.9em) {
   .register {
     position: static;
     flex-wrap: wrap;
