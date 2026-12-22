@@ -4,12 +4,375 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mehmet Akif Aslanoglu, Medizininformatik</title>
+    <meta
+      name="description"
+      content="Schüler für Medizininformatik an der HTL Spengergasse in Wien. Werdegang, Projekte und Skills als Patientenakte."
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <main>
+    <nav class="register" aria-label="Register">
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#werdegang">Werdegang</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#skills">Skills</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <!-- Kopfblatt -->
+    <header class="blatt kopfblatt" id="ueber-mich">
       <h1>Mehmet Akif Aslanoglu</h1>
-      <p>Medizininformatik, HTL Spengergasse Wien</p>
+      <p class="untertitel">Medizininformatik, HTL Spengergasse Wien</p>
+      <dl class="felder">
+        <div>
+          <dt>Vorstellungsgrund</dt>
+          <dd>Kennenlernen</dd>
+        </div>
+        <div>
+          <dt>Standort</dt>
+          <dd>Wien</dd>
+        </div>
+        <div>
+          <dt>Sprachen</dt>
+          <dd>Deutsch, Türkisch, Englisch</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- EKG-Streifen -->
+    <section class="ekg" aria-label="EKG-Streifen">
+      <div class="ekg-papier">
+        <canvas
+          id="ekg-kurve"
+          role="img"
+          aria-label="Synthetisches EKG, Ableitung II, 72 Schläge pro Minute"
+        ></canvas>
+      </div>
+      <div class="ekg-leiste">
+        <span>Ableitung II</span>
+        <span>25 mm/s</span>
+        <span>10 mm/mV</span>
+        <span class="ekg-regler">
+          <label for="herzfrequenz">Herzfrequenz</label>
+          <input id="herzfrequenz" type="range" min="50" max="120" value="72" />
+          <output id="herzfrequenz-anzeige" for="herzfrequenz">72/min</output>
+        </span>
+        <button id="ekg-knopf" type="button">Anhalten</button>
+        <span class="ekg-hinweis">Synthetisch, live berechnet</span>
+      </div>
+    </section>
+
+    <main>
+      <!-- Anamnese -->
+      <section class="blatt">
+        <h2>Anamnese: über mich</h2>
+        <p>
+          Ich bin im vierten Jahrgang der HTL Spengergasse und lerne Medizininformatik. Am liebsten
+          arbeite ich dort, wo aus medizinischen Daten etwas Brauchbares wird: ein Laborwert, den
+          auch Laien verstehen, oder eine Zuteilung, die ein Arzt nachvollziehen kann. Ich
+          programmiere vom Datenmodell über die API bis zur Oberfläche.
+        </p>
+
+        <!--
+          Platz für die Freizeit. Zum Anzeigen ausfüllen und die Kommentarzeichen entfernen.
+
+          <h3>Sozialanamnese: Freizeit</h3>
+          <dl class="felder">
+            <div>
+              <dt>Sport</dt>
+              <dd></dd>
+            </div>
+            <div>
+              <dt>Gaming</dt>
+              <dd></dd>
+            </div>
+            <div>
+              <dt>Serien</dt>
+              <dd></dd>
+            </div>
+          </dl>
+        -->
+      </section>
+
+      <!-- Verlauf -->
+      <section class="blatt" id="werdegang">
+        <h2>Verlauf: mein Werdegang</h2>
+        <dl class="felder verlauf">
+          <div>
+            <dt>Schuljahr 2026/27</dt>
+            <dd>
+              <strong><a href="#priodrop">PrioDrop</a></strong>
+              Schulprojekt im Dreierteam: Blutprodukte nach Dringlichkeit zuteilen
+            </dd>
+          </div>
+          <div>
+            <dt>August 2026</dt>
+            <dd>
+              <strong>Praktikum bei SYNLAB, Wien</strong>
+              Abläufe in einem medizinischen Labor kennengelernt und Daten erfasst
+            </dd>
+          </div>
+          <div>
+            <dt>Sommersemester 2026</dt>
+            <dd>
+              <strong><a href="#labexplain">LabExplain</a></strong>
+              Schulprojekt im Viererteam: Laborwerte verständlich erklären
+            </dd>
+          </div>
+          <div>
+            <dt>seit Schuljahr 2023/24</dt>
+            <dd>
+              <strong>HTL Spengergasse, Wien</strong>
+              Medizininformatik, derzeit vierter Jahrgang
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Befunde -->
+      <section class="blatt" id="projekte">
+        <h2>Befunde: meine Projekte</h2>
+
+        <article id="priodrop">
+          <h3>PrioDrop: Blutprodukte nach Dringlichkeit zuteilen</h3>
+          <dl class="felder">
+            <div>
+              <dt>Rahmen</dt>
+              <dd>Schulprojekt im Dreierteam, Schuljahr 2026/27</dd>
+            </div>
+            <div>
+              <dt>Fragestellung</dt>
+              <dd>
+                Zwei Krankenhäuser brauchen dasselbe Blutprodukt, der Bestand reicht nur für eines.
+                Wer bekommt es?
+              </dd>
+            </div>
+            <div>
+              <dt>Vorgehen</dt>
+              <dd>
+                Krankenhäuser melden ihren Bedarf mit OP-Termin und Symptomen als Freitext. Eine KI
+                soll die Symptome bewerten. Daraus und aus der Zeit bis zur OP entsteht ein Score
+                von 0 bis 100. Liegen zwei Fälle höchstens 5 Punkte auseinander, entscheidet ein
+                Chefarzt. Im Notfall zählt immer der höhere Score.
+              </dd>
+            </div>
+            <div>
+              <dt>Mein Anteil</dt>
+              <dd>
+                Datenmodell mit 20 Tabellen in PostgreSQL, Testdaten und Docker-Setup. Als Nächstes
+                baue ich die KI-Anbindung in Python.
+              </dd>
+            </div>
+            <div>
+              <dt>Beurteilung</dt>
+              <dd>In Arbeit. Prototyp mit erfundenen Testdaten, die KI-Anbindung folgt.</dd>
+            </div>
+            <div>
+              <dt>Technik</dt>
+              <dd>PostgreSQL, Docker, Angular. Geplant: Python, FastAPI, NVIDIA NIM</dd>
+            </div>
+          </dl>
+          <p><a href="https://github.com/PrioDrop">Code auf GitHub</a></p>
+        </article>
+
+        <article id="labexplain">
+          <h3>LabExplain: Laborwerte verständlich erklären</h3>
+          <dl class="felder">
+            <div>
+              <dt>Rahmen</dt>
+              <dd>Schulprojekt im Viererteam, Sommersemester 2026</dd>
+            </div>
+            <div>
+              <dt>Fragestellung</dt>
+              <dd>
+                Am Befund steht ein Wert und daneben ein Referenzbereich. Was heißt das für mich?
+              </dd>
+            </div>
+            <div>
+              <dt>Vorgehen</dt>
+              <dd>
+                Eine Web-App erklärt Laborwerte in einfacher Sprache. Ein Rechner vergleicht den
+                eigenen Wert mit dem Referenzbereich der passenden Altersgruppe und zeigt mögliche
+                Ursachen und nächste Schritte.
+              </dd>
+            </div>
+            <div>
+              <dt>Mein Anteil</dt>
+              <dd>
+                REST-API mit Spring Boot, Datenbank mit 216 Referenzbereichen, automatisches
+                Deployment mit GitHub Actions. Am Frontend habe ich in JavaScript mitgearbeitet.
+              </dd>
+            </div>
+            <div>
+              <dt>Beurteilung</dt>
+              <dd>Abgeschlossen.</dd>
+            </div>
+            <div>
+              <dt>Technik</dt>
+              <dd>Java, Spring Boot, MySQL, HTML, CSS, JavaScript, GitHub Actions</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <!-- Labor -->
+      <section class="blatt" id="skills">
+        <h2>Labor: meine Skills</h2>
+        <table class="labor">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Ergebnis</th>
+              <th scope="col">Bereich</th>
+              <th scope="col">Nachweis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th colspan="4" scope="rowgroup">Backend und Daten</th>
+            </tr>
+            <tr>
+              <th scope="row">Java, Spring Boot, JPA</th>
+              <td>ein Projekt</td>
+              <td><span class="balken ein-projekt" aria-hidden="true"></span></td>
+              <td>LabExplain</td>
+            </tr>
+            <tr>
+              <th scope="row">SQL mit PostgreSQL und MySQL</th>
+              <td>mehrere Projekte</td>
+              <td><span class="balken mehrere-projekte" aria-hidden="true"></span></td>
+              <td>PrioDrop, LabExplain</td>
+            </tr>
+            <tr>
+              <th scope="row">C#</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Zwei Jahre Unterricht</td>
+            </tr>
+            <tr>
+              <th scope="row">Python, FastAPI</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht, FastAPI selbst gelernt</td>
+            </tr>
+            <tr>
+              <th scope="row">MongoDB</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th colspan="4" scope="rowgroup">Frontend</th>
+            </tr>
+            <tr>
+              <th scope="row">JavaScript</th>
+              <td>ein Projekt</td>
+              <td><span class="balken ein-projekt" aria-hidden="true"></span></td>
+              <td>LabExplain</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML, CSS</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+            <tr>
+              <th scope="row">TypeScript, Angular</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th colspan="4" scope="rowgroup">Werkzeuge</th>
+            </tr>
+            <tr>
+              <th scope="row">Git, GitHub</th>
+              <td>mehrere Projekte</td>
+              <td><span class="balken mehrere-projekte" aria-hidden="true"></span></td>
+              <td>PrioDrop, LabExplain</td>
+            </tr>
+            <tr>
+              <th scope="row">GitHub Actions</th>
+              <td>ein Projekt</td>
+              <td><span class="balken ein-projekt" aria-hidden="true"></span></td>
+              <td>LabExplain</td>
+            </tr>
+            <tr>
+              <th scope="row">Docker</th>
+              <td>ein Projekt</td>
+              <td><span class="balken ein-projekt" aria-hidden="true"></span></td>
+              <td>PrioDrop</td>
+            </tr>
+            <tr>
+              <th scope="row">Automatisierte Tests mit Selenium</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+            <tr>
+              <th scope="row">Netzwerke und Firewalls</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Laborübung mit OPNsense</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th colspan="4" scope="rowgroup">Medizin-IT</th>
+            </tr>
+            <tr>
+              <th scope="row">Laborwerte und Referenzbereiche</th>
+              <td>ein Projekt</td>
+              <td><span class="balken ein-projekt" aria-hidden="true"></span></td>
+              <td>LabExplain, Praktikum bei SYNLAB</td>
+            </tr>
+            <tr>
+              <th scope="row">EKG und Signalanalyse</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+            <tr>
+              <th scope="row">ELGA und IHE</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+            <tr>
+              <th scope="row">Medizinische Informationssysteme</th>
+              <td>Übung</td>
+              <td><span class="balken uebung" aria-hidden="true"></span></td>
+              <td>Unterricht</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Der Bereich zeigt, wo ich etwas eingesetzt habe: in Übungen, in einem Projekt oder in
+          mehreren.
+        </p>
+      </section>
+
+      <!-- Notfallkontakt -->
+      <section class="blatt" id="kontakt">
+        <h2>Notfallkontakt: so erreicht man mich</h2>
+        <p><a href="https://github.com/salas1907">GitHub</a></p>
+      </section>
     </main>
+
+    <!-- Fußzeile -->
+    <footer>
+      <p>Offenlegung gemäß §&nbsp;25 Mediengesetz: Mehmet Akif Aslanoglu, Wien.</p>
+      <p>
+        Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Sie liegt bei GitHub
+        Pages. GitHub speichert dabei IP-Adressen aus Sicherheitsgründen.
+      </p>
+      <p>
+        <a href="https://github.com/mehmet-akif-aslanoglu/mehmet-akif-aslanoglu.github.io">Quellcode dieser Seite</a>
+      </p>
+    </footer>
   </body>
 </html>
