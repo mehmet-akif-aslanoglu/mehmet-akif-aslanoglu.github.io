@@ -258,6 +258,19 @@ figcaption {
     flex-direction: column;
     margin: 0;
     scroll-margin-top: 48px;
+    pointer-events: none; /* Neben dem Reiter ist die Akte durchsichtig. Klicks dort gehören den Akten dahinter. */
+  }
+
+  .akte > * {
+    pointer-events: auto;
+  }
+
+  /* Macht bei den hinteren Akten auch den Streifen unter dem Reiter klickbar, über die ganze Breite. */
+  .akte:not(.vorne)::after {
+    content: '';
+    position: absolute;
+    inset: var(--reiter) 0 0;
+    pointer-events: auto;
     cursor: pointer;
   }
 
@@ -269,7 +282,6 @@ figcaption {
   .akte.vorne {
     position: relative;
     top: 0;
-    cursor: auto;
   }
 
   .reiter {
