@@ -18,6 +18,11 @@ const EICHZACKE = [
   [11, 0],
 ];
 
+// Papier für den Ausdruck, passend zu @media print in style.css
+const DRUCKBREITE = 180; // in Millimetern
+const DRUCKPIXEL = 4; // Pixel pro Millimeter
+const DRUCKSCHAERFE = 4; // viermal so fein wie ein einfacher Bildschirm
+
 const LINIENBREITE = 1.8; // in Pixeln
 const GROESSTER_SCHRITT = 0.2; // in Pixeln, ab 0,5 werden die R-Zacken sichtbar verschieden hoch
 const LAENGSTER_ZEITSCHRITT = 0.05; // in Sekunden
@@ -44,29 +49,39 @@ class Schreiber {
     this.kontext = kontext;
   }
 
-  /** Stellt das Canvas auf die Größe des Papiers ein und beschreibt es neu. */
-  richteEin(): void {
+  /** Legt neues Papier ein, so groß wie der Streifen auf dem Bildschirm. */
+  legePapierEin(): void {
+    const { width, height } = this.kontext.canvas.getBoundingClientRect();
+    this.richteEin(width, height, devicePixelRatio);
+  }
+
+  /** Legt das Papier für den Ausdruck ein und hält an, damit darauf eine volle Kurve steht. */
+  legeDruckpapierEin(): void {
+    cancelAnimationFrame(this.naechstesBild);
+    this.richteEin(DRUCKBREITE * DRUCKPIXEL, PAPIERHOEHE * DRUCKPIXEL, DRUCKSCHAERFE);
+  }
+
+  private richteEin(breite: number, hoehe: number, schaerfe: number): void {
     const canvas = this.kontext.canvas;
-    const { width, height } = canvas.getBoundingClientRect();
-    const mm = height / PAPIERHOEHE;
-    canvas.width = Math.round(width * devicePixelRatio);
-    canvas.height = Math.round(height * devicePixelRatio);
+    const mm = hoehe / PAPIERHOEHE;
+    // Schon das Setzen der Größe leert das Canvas.
+    canvas.width = Math.round(breite * schaerfe);
+    canvas.height = Math.round(hoehe * schaerfe);
 
     // Ab jetzt zählt das Canvas in Millimetern: x ab dem linken Rand, y von der Nulllinie nach oben.
-    const massstab = mm * devicePixelRatio;
+    const massstab = mm * schaerfe;
     this.kontext.setTransform(massstab, 0, 0, -massstab, 0, (PAPIERHOEHE - NULLLINIE) * massstab);
     this.kontext.lineWidth = LINIENBREITE / mm;
     this.kontext.lineJoin = 'round';
     this.kontext.lineCap = 'round';
 
-    this.papierbreite = width / mm;
+    this.papierbreite = breite / mm;
     this.groessterSchritt = GROESSTER_SCHRITT / mm;
     this.beschreibeGanz();
   }
 
-  /** Schreibt das ganze Papier auf einmal voll. */
-  beschreibeGanz(): void {
-    this.loesche(0, this.papierbreite + 1);
+  /** Schreibt das leere Papier auf einmal voll. */
+  private beschreibeGanz(): void {
     this.zeichneEichzacke();
     this.spitze = KURVENBEGINN;
     this.frequenzImSchlag = this.herzfrequenz;
@@ -177,7 +192,7 @@ function verbindeRegler(schreiber: Schreiber): void {
   regler.addEventListener('input', () => {
     uebernimmWert();
     if (schreiber.angehalten) {
-      schreiber.beschreibeGanz(); // sonst passt die stehende Kurve nicht zur Anzeige
+      schreiber.legePapierEin(); // sonst passt die stehende Kurve nicht zur Anzeige
     }
   });
 }
@@ -204,7 +219,7 @@ function beobachtePapier(schreiber: Schreiber): void {
   window.addEventListener('resize', () => rundeMillimeter(papier));
 
   // Beide Beobachter melden sich auch gleich nach dem Start einmal.
-  const groesse = new ResizeObserver(() => schreiber.richteEin());
+  const groesse = new ResizeObserver(() => schreiber.legePapierEin());
   const sichtbarkeit = new IntersectionObserver((meldungen) => {
     for (const meldung of meldungen) {
       schreiber.imBild = meldung.isIntersecting;
@@ -213,6 +228,14 @@ function beobachtePapier(schreiber: Schreiber): void {
   });
   groesse.observe(papier);
   sichtbarkeit.observe(papier);
+}
+
+function bereiteDruckVor(schreiber: Schreiber): void {
+  window.addEventListener('beforeprint', () => schreiber.legeDruckpapierEin());
+  window.addEventListener('afterprint', () => {
+    schreiber.legePapierEin();
+    schreiber.starteOderStoppe();
+  });
 }
 
 export function starteEkg(): void {
@@ -224,4 +247,5 @@ export function starteEkg(): void {
   verbindeRegler(schreiber);
   verbindeKnopf(schreiber);
   beobachtePapier(schreiber);
+  bereiteDruckVor(schreiber);
 }

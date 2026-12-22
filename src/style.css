@@ -42,7 +42,8 @@ h2,
 h3,
 p,
 dl,
-dd {
+dd,
+figure {
   margin: 0;
 }
 
@@ -182,6 +183,23 @@ article > p {
   margin-top: 16px;
 }
 
+figure {
+  margin-top: 24px;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linie);
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--grau);
+  font-size: 1rem;
+}
+
 /* Laborbogen */
 
 .labor {
@@ -262,15 +280,18 @@ article > p {
   margin-bottom: 35px;
 }
 
-/* Die starken Linien liegen über den feinen, beide wiederholen sich nach rechts und nach unten. */
+/*
+  Vier Linienmuster übereinander: starke und feine, nach rechts und nach unten.
+  An jeder Stelle gilt die dunkelste Farbe. Mit durchsichtigen Mustern würde das Raster im PDF grau.
+*/
 .ekg-papier {
   height: calc(30 * var(--mm));
   background:
-    linear-gradient(to right, var(--raster-stark) 1px, transparent 1px) 0 0 / calc(5 * var(--mm)) 100%,
-    linear-gradient(to bottom, var(--raster-stark) 1px, transparent 1px) 0 0 / 100% calc(5 * var(--mm)),
-    linear-gradient(to right, var(--raster-fein) 1px, transparent 1px) 0 0 / var(--mm) 100%,
-    linear-gradient(to bottom, var(--raster-fein) 1px, transparent 1px) 0 0 / 100% var(--mm),
-    var(--papier);
+    linear-gradient(to right, var(--raster-stark) 1px, var(--papier) 1px) 0 0 / calc(5 * var(--mm)) 100%,
+    linear-gradient(to bottom, var(--raster-stark) 1px, var(--papier) 1px) 0 0 / 100% calc(5 * var(--mm)),
+    linear-gradient(to right, var(--raster-fein) 1px, var(--papier) 1px) 0 0 / var(--mm) 100%,
+    linear-gradient(to bottom, var(--raster-fein) 1px, var(--papier) 1px) 0 0 / 100% var(--mm);
+  background-blend-mode: darken;
 }
 
 .ekg-papier canvas {
@@ -366,7 +387,7 @@ footer p {
 }
 
 /* Rechts ist kein Platz mehr: Das Register wandert als Leiste nach oben. */
-@media (width < 1330px) {
+@media screen and (width < 1330px) {
   html {
     scroll-padding-top: 58px;
   }
@@ -394,7 +415,7 @@ footer p {
 }
 
 /* Handy: Die Blätter gehen bis an den Rand, Namen stehen über den Werten. */
-@media (width < 700px) {
+@media screen and (width < 700px) {
   :root {
     --mm: 4px;
   }
@@ -457,5 +478,129 @@ footer p {
   .labor td:nth-child(4) {
     grid-column: 1 / -1;
     color: var(--grau);
+  }
+}
+
+/* Druck: ein Lebenslauf auf A4, Vorder- und Rückseite */
+
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  /* Verkleinert alles, was oben in rem angegeben ist. */
+  html {
+    font-size: 8pt;
+  }
+
+  body {
+    padding: 0;
+    background: none;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-size: 26pt;
+  }
+
+  .register,
+  .ekg-regler input,
+  .ekg-leiste button,
+  figure,
+  footer {
+    display: none;
+  }
+
+  .blatt {
+    width: auto;
+    margin: 0 0 6mm;
+    padding: 0;
+  }
+
+  .kopfblatt .untertitel {
+    margin-top: 2mm;
+  }
+
+  .blatt > p,
+  .blatt .felder,
+  .labor,
+  article,
+  article > p {
+    max-width: none;
+    margin-top: 3mm;
+  }
+
+  article + article {
+    margin-top: 6mm;
+  }
+
+  .felder dd {
+    max-width: none;
+  }
+
+  .felder > div,
+  .labor th,
+  .labor td {
+    padding-block: 0.6mm;
+  }
+
+  .labor th[scope='rowgroup'] {
+    padding-top: 3mm;
+  }
+
+  .balken {
+    width: 25mm;
+  }
+
+  /* Anklicken geht auf Papier nicht, darum steht die Adresse daneben. */
+  a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  a[href^='http']::after {
+    content: ': ' attr(href);
+  }
+
+  .ekg {
+    margin-bottom: 6mm;
+  }
+
+  /*
+    Auf Papier ist 1 mm wirklich 1 mm, das sind 3,78px. Scharf wird das Raster aber nur mit
+    ganzen Pixeln. Darum hat 1 mm hier 4px, und der Streifen wird als Ganzes verkleinert.
+    Das !important schlägt den Wert aus ekg-streifen.ts.
+  */
+  .ekg-papier {
+    --mm: 4px !important;
+    width: calc(180 * var(--mm));
+    transform: scale(0.945);
+    transform-origin: top left;
+  }
+
+  .ekg-leiste {
+    width: auto;
+    margin-top: 0;
+  }
+
+  /* Browser lassen Hintergründe beim Drucken sonst weg. */
+  .ekg-papier,
+  .balken {
+    print-color-adjust: exact;
+  }
+
+  /* Kein Eintrag wird über zwei Seiten zerrissen. */
+  article,
+  .labor tbody,
+  .felder > div {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }
