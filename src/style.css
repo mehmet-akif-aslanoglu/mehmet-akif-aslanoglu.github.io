@@ -180,8 +180,9 @@ h3 + .felder {
   max-width: 38em;
 }
 
+/* Schmaler klebt „Wintersemester 2025/26“ am Eintrag daneben. */
 .verlauf > div {
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 15rem 1fr;
 }
 
 .verlauf strong {
@@ -555,11 +556,6 @@ footer p {
 
   .felder dd {
     max-width: none;
-  }
-
-  /* Sonst klebt „Sommersemester 2026“ am Eintrag daneben. */
-  .verlauf > div {
-    grid-template-columns: 15rem 1fr;
   }
 
   .felder > div,
