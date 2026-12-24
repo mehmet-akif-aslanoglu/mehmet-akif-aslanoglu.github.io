@@ -32,7 +32,7 @@ body {
   background: var(--karton);
   color: var(--schwarz);
   font-family: 'Atkinson Hyperlegible Next Variable', sans-serif;
-  font-size: 18px;
+  font-size: 1.125rem; /* rem, damit eine größer eingestellte Schrift auch hier wirkt */
   font-variant-numeric: tabular-nums;
   line-height: 1.55;
   overflow-wrap: break-word; /* bei sehr großer Schrift, sonst ragen lange Wörter hinaus */
@@ -49,10 +49,21 @@ figure {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6.4vw, 4.9rem);
+  /* Obergrenze in px: Mit größer eingestellter Schrift würde der Name sonst breiter als das Blatt. */
+  font-size: clamp(2.5rem, 6.4vw, 78.4px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.025em;
+}
+
+/*
+  Die Ersatzschrift ist etwas breiter. Ohne den Platz im rechten Rand bräuchte der Name zwei Zeilen,
+  und beim Laden der Schrift würde die Seite springen.
+*/
+@media screen and (min-width: 43.75em) {
+  h1 {
+    margin-right: -36px;
+  }
 }
 
 h2 {
@@ -64,6 +75,7 @@ h2 {
 
 h3 {
   font-size: 1.45rem;
+  text-wrap: balance; /* kein einzelnes Wort in der letzten Zeile */
   font-weight: 800;
   line-height: 1.2;
 }
@@ -81,6 +93,7 @@ figcaption {
 /* Bleibt beisammen und rutscht als Ganzes in die nächste Zeile, wenn der Platz nicht reicht. */
 .zusammen {
   display: inline-block;
+  max-width: 100%;
 }
 
 a,
@@ -366,7 +379,7 @@ figcaption {
   }
 }
 
-@media screen and (max-width: 699px) {
+@media screen and (max-width: 43.7em) {
   .schublade {
     margin: 20px -18px 0;
     padding: 14px 8px 0;
@@ -374,7 +387,7 @@ figcaption {
 
   .reiter {
     padding: 0 10px;
-    font-size: 1rem;
+    font-size: min(1rem, 4.5vw); /* sonst werden die Namen gekürzt */
   }
 
   .inhalt {
@@ -429,6 +442,13 @@ figcaption {
   font-weight: 600;
 }
 
+/* „mehrere Projekte“ bleibt in einer Zeile. Am Handy bräuchte die Spalte sonst zu viel Platz. */
+@media screen and (min-width: 43.75em) {
+  .labor td:nth-child(2) {
+    white-space: nowrap;
+  }
+}
+
 /* Der Satz unter der Tabelle ist eine Erklärung wie der Satz unter einem Bild. */
 .labor + p {
   max-width: none;
@@ -479,14 +499,17 @@ figcaption {
 
 .ekg-regler {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
   max-width: 100%;
 }
 
 .ekg-regler input {
-  width: 150px;
-  min-width: 0;
+  flex: 1 1 100px;
+  width: 150px; /* so breit rechnet die Leiste mit ihm, sonst bliebe er schmaler */
+  min-width: 100px;
+  max-width: 150px;
   position: relative; /* liegt über der Zeile darunter, sonst fehlt unten Tippfläche */
   height: 44px; /* groß genug für den Finger */
   margin: -10px 0; /* die Leiste bleibt trotzdem so niedrig wie die Schrift */
@@ -511,7 +534,7 @@ figcaption {
 }
 
 /* Neben dem Register braucht der Hinweis Abstand, sonst klebt er beim Scrollen an den Karten. */
-@media screen and (min-width: 1330px) {
+@media screen and (min-width: 83.12em) {
   .ekg-hinweis {
     margin-right: 14px;
   }
@@ -567,8 +590,12 @@ footer p {
   margin-bottom: 6px;
 }
 
-/* Rechts ist kein Platz mehr: Das Register wandert als Leiste nach oben. */
-@media screen and (max-width: 1329px) {
+/*
+  Rechts ist kein Platz mehr: Das Register wandert als Leiste nach oben.
+  Die Grenzen stehen in em, damit größere Schrift früher auf das schmale Layout wechselt:
+  43.7em sind 699px, 83.1em sind 1329px.
+*/
+@media screen and (max-width: 83.1em) {
   html {
     scroll-padding-top: 58px;
   }
@@ -597,7 +624,7 @@ footer p {
 }
 
 /* Handy: Die Blätter gehen bis an den Rand, Namen stehen über den Werten. */
-@media screen and (max-width: 699px) {
+@media screen and (max-width: 43.7em) {
   :root {
     --mm: 4px;
   }
@@ -641,7 +668,7 @@ footer p {
   /* Parameter und Ergebnis nebeneinander, der Nachweis darunter. */
   .labor tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
     column-gap: 16px;
     padding: 9px 0;
   }
