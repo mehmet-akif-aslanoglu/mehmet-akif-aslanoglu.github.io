@@ -275,7 +275,7 @@ figcaption {
   }
 
   .akte > * {
-    pointer-events: auto;
+    pointer-events: var(--klicks, auto); /* none, solange die Akte nach hinten wandert */
   }
 
   /* Macht bei den hinteren Akten auch den Streifen unter dem Reiter klickbar, über die ganze Breite. */
@@ -283,7 +283,7 @@ figcaption {
     content: '';
     position: absolute;
     inset: var(--reiter) 0 0;
-    pointer-events: auto;
+    pointer-events: var(--klicks, auto);
     cursor: pointer;
   }
 
