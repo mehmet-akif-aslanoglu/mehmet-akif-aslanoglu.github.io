@@ -113,13 +113,14 @@ class Schublade {
       const heraus = `translateY(${-hoeheVorher}px)`;
       const davor = 20 - nummer; // über allen anderen
       const dahinter = 10 - platz; // wie in style.css
+      const klicks = { '--klicks': 'none' }; // sonst trifft ein Doppelklick die Akte, die gerade darüberfliegt
       this.bewegungen.push(
         artikel.animate(
           [
-            { transform: `translateY(${start}px)`, zIndex: davor, easing: 'ease-in' },
+            { transform: `translateY(${start}px)`, zIndex: davor, easing: 'ease-in', ...klicks },
             { transform: heraus, zIndex: davor, offset: OBEN },
             { transform: heraus, zIndex: dahinter, offset: OBEN, easing: 'ease-out' },
-            { transform: 'none', zIndex: dahinter },
+            { transform: 'none', zIndex: dahinter, ...klicks },
           ],
           { duration: DAUER, delay: nummer * VERSATZ, fill: 'backwards' },
         ),
@@ -141,6 +142,7 @@ export function starteSchublade(): void {
   blende.ariaHidden = 'true'; // nur Zierde
   const kasten = document.createElement('div');
   kasten.className = 'schublade';
+  kasten.style.setProperty('--anzahl', String(artikel.length));
   artikel[0].before(kasten);
   kasten.append(fach, blende);
   fach.append(...artikel);
@@ -149,7 +151,12 @@ export function starteSchublade(): void {
   const wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const einzelner of artikel) {
-    einzelner.addEventListener('click', () => schublade.holeNachVorne(einzelner, !wenigBewegung.matches));
+    einzelner.addEventListener('click', () => {
+      // Der zweite Klick eines Doppelklicks soll die Bewegung nicht abbrechen.
+      if (!einzelner.classList.contains('vorne')) {
+        schublade.holeNachVorne(einzelner, !wenigBewegung.matches);
+      }
+    });
   }
 
   // Links wie „LabExplain“ im Werdegang: Die Akte steht schon vorne, wenn die Seite dort ankommt.
