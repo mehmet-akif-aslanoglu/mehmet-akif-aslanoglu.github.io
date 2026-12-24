@@ -441,6 +441,13 @@ figcaption {
   font-weight: 600;
 }
 
+/* „mehrere Projekte“ bleibt in einer Zeile. Am Handy bräuchte die Spalte sonst zu viel Platz. */
+@media screen and (min-width: 43.75em) {
+  .labor td:nth-child(2) {
+    white-space: nowrap;
+  }
+}
+
 /* Der Satz unter der Tabelle ist eine Erklärung wie der Satz unter einem Bild. */
 .labor + p {
   max-width: none;
