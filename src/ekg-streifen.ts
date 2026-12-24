@@ -34,6 +34,12 @@ class Schreiber {
   private seitR = 0; // Sekunden seit der letzten R-Zacke
   private frequenzImSchlag = 72; // wechselt nur an einer R-Zacke, sonst springt die Kurve
 
+  // Kopie der Kurve beim Anhalten und die Stelle, an der es danach weitergeht
+  private standbild = document.createElement('canvas');
+  private standSpitze = 0;
+  private standSeitR = 0;
+  private standFrequenz = 72;
+
   private letztesBild = 0; // Zeitpunkt in Millisekunden
   private naechstesBild = 0; // Nummer, unter der das Bild beim Browser bestellt ist
 
@@ -45,6 +51,35 @@ class Schreiber {
   legePapierEin(): void {
     const { width, height } = this.kontext.canvas.getBoundingClientRect();
     this.richteEin(width, height, devicePixelRatio);
+    if (this.eingefroren) {
+      this.zeigeStandbild();
+    }
+  }
+
+  /** Merkt sich Bild und Schreibspitze, denn neues Papier wird sofort voll beschrieben. */
+  friereEin(): void {
+    const canvas = this.kontext.canvas;
+    this.standbild.width = canvas.width;
+    this.standbild.height = canvas.height;
+    this.standbild.getContext('2d')?.drawImage(canvas, 0, 0);
+    this.standSpitze = this.spitze;
+    this.standSeitR = this.seitR;
+    this.standFrequenz = this.frequenzImSchlag;
+  }
+
+  /** Beginnt links und behält den Maßstab. Schmaleres Papier schneidet rechts etwas ab. */
+  private zeigeStandbild(): void {
+    const { width, height } = this.kontext.canvas;
+    const breite = (this.standbild.width * height) / this.standbild.height;
+    this.kontext.save();
+    this.kontext.resetTransform();
+    this.kontext.clearRect(0, 0, width, height);
+    this.kontext.drawImage(this.standbild, 0, 0, breite, height);
+    this.kontext.restore();
+
+    this.spitze = this.standSpitze;
+    this.seitR = this.standSeitR;
+    this.frequenzImSchlag = this.standFrequenz;
   }
 
   /** Legt das Papier für den Ausdruck ein und hält an, damit darauf eine volle Kurve steht. */
@@ -191,7 +226,9 @@ function verbindeReglerUndKnopf(schreiber: Schreiber): void {
   knopf.addEventListener('click', () => {
     schreiber.angehalten = !schreiber.angehalten;
     schreiber.eingefroren = schreiber.angehalten;
-    if (!schreiber.angehalten) {
+    if (schreiber.angehalten) {
+      schreiber.friereEin();
+    } else {
       uebernimmWert();
     }
     knopf.textContent = schreiber.angehalten ? 'Weiter' : 'Anhalten';
