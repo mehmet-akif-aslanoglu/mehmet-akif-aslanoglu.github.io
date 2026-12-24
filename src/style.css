@@ -294,7 +294,7 @@ figcaption {
   }
 
   .reiter {
-    --breite: min(100% / var(--anzahl), 14rem);
+    --breite: min((100% + 6px) / var(--anzahl), 14rem); /* 6px Abstand, nur nicht nach dem letzten */
     flex: none;
     position: relative; /* liegt über der Oberkante der Akte */
     width: calc(var(--breite) - 6px);
