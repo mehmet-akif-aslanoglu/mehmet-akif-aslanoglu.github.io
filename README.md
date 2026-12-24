@@ -28,4 +28,8 @@ Die QTc-Zeit liegt zwischen 50 und 120 Schlägen pro Minute bei 409 bis 431 ms.
 
 Der Maßstab ist der übliche: 25 mm pro Sekunde und 10 mm pro Millivolt. Die Berechnung steht in `src/ekg.ts`, das Zeichnen in `src/ekg-streifen.ts`.
 
+## Wie die Schublade funktioniert
+
+Die Projekte stehen als Akten hintereinander. Ein Klick auf eine hintere Akte holt sie nach vorne, die davor wandern nach hinten. Die Texte stehen in `index.html`, `src/schublade.ts` baut daraus die Akten. Ohne JavaScript und im Ausdruck stehen die Projekte einfach untereinander.
+
 Umgesetzt habe ich die Seite mit Claude Code.
