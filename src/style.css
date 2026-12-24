@@ -55,6 +55,16 @@ h1 {
   letter-spacing: -0.025em;
 }
 
+/*
+  Die Ersatzschrift ist etwas breiter. Ohne den Platz im rechten Rand bräuchte der Name zwei Zeilen,
+  und beim Laden der Schrift würde die Seite springen.
+*/
+@media screen and (min-width: 43.75em) {
+  h1 {
+    margin-right: -36px;
+  }
+}
+
 h2 {
   font-size: 1.9rem;
   font-weight: 800;
