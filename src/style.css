@@ -74,6 +74,7 @@ h2 {
 
 h3 {
   font-size: 1.45rem;
+  text-wrap: balance; /* kein einzelnes Wort in der letzten Zeile */
   font-weight: 800;
   line-height: 1.2;
 }
