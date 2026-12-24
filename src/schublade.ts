@@ -142,6 +142,7 @@ export function starteSchublade(): void {
   blende.ariaHidden = 'true'; // nur Zierde
   const kasten = document.createElement('div');
   kasten.className = 'schublade';
+  kasten.style.setProperty('--anzahl', String(artikel.length));
   artikel[0].before(kasten);
   kasten.append(fach, blende);
   fach.append(...artikel);

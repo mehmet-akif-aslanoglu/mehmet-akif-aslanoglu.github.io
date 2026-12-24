@@ -241,7 +241,7 @@ figcaption {
 
 /*
   Schublade: Die Projekte stehen als Akten hintereinander, gebaut in schublade.ts.
-  --platz ist 0 für die vorderste Akte, --spalte ist der feste Platz des Reiters.
+  --platz ist 0 für die vorderste Akte, --spalte ist der feste Platz des Reiters, --anzahl zählt alle Akten.
 */
 @media screen {
   .schublade {
@@ -255,14 +255,14 @@ figcaption {
 
   .fach {
     position: relative;
-    padding-top: calc(2 * var(--stufe));
+    padding-top: calc((var(--anzahl) - 1) * var(--stufe));
     /* Nach unten verschwinden die Akten in der Schublade, nach oben kann man sie herausziehen. */
     clip-path: inset(-9999px -20px 0);
   }
 
   .akte {
     position: absolute;
-    top: calc((2 - var(--platz)) * var(--stufe));
+    top: calc((var(--anzahl) - 1 - var(--platz)) * var(--stufe));
     right: 0;
     bottom: 0;
     left: 0;
@@ -287,10 +287,6 @@ figcaption {
     cursor: pointer;
   }
 
-  .akte + .akte {
-    margin: 0;
-  }
-
   /* Die vorderste bestimmt, wie hoch die Schublade ist. */
   .akte.vorne {
     position: relative;
@@ -298,7 +294,7 @@ figcaption {
   }
 
   .reiter {
-    --breite: min(100% / 3, 14rem);
+    --breite: min(100% / var(--anzahl), 14rem);
     flex: none;
     position: relative; /* liegt über der Oberkante der Akte */
     width: calc(var(--breite) - 6px);
