@@ -159,6 +159,33 @@ button {
   font-size: 1.35rem;
 }
 
+/* Untertitel links, Druckknopf rechts. Reicht der Platz nicht, steht der Knopf darunter. */
+.kopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.kopfzeile > * {
+  min-width: 0; /* sonst ragt „Medizininformatik“ bei sehr großer Schrift hinaus */
+}
+
+.kopfzeile button {
+  margin: -8px 0;
+  padding: 8px 0; /* Tippfläche für den Finger, die Zeile bleibt trotzdem niedrig */
+  text-align: left;
+}
+
+/* Hält den Platz frei, bis drucken.ts den Knopf zeigt. Sonst würde die Seite am Handy springen. */
+@media (scripting: enabled) {
+  .kopfzeile button[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+}
+
 .kopfblatt .felder {
   margin-top: 26px;
 }
@@ -717,6 +744,7 @@ footer p {
   }
 
   .register,
+  .kopfzeile button,
   .ekg-regler input,
   .ekg-leiste button,
   figure,

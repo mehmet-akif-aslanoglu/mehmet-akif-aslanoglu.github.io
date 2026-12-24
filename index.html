@@ -45,9 +45,13 @@
     <!-- Kopfblatt -->
     <header class="blatt kopfblatt" id="ueber-mich">
       <h1>Mehmet Akif Aslanoglu</h1>
-      <p class="untertitel">
-        Medizininformatik, <span class="zusammen">HTL Spengergasse Wien</span>
-      </p>
+      <div class="kopfzeile">
+        <p class="untertitel">
+          Medizininformatik, <span class="zusammen">HTL Spengergasse Wien</span>
+        </p>
+        <!-- Ohne JavaScript bleibt der Knopf versteckt, siehe drucken.ts. -->
+        <button id="drucken" type="button" hidden>Als PDF speichern oder drucken</button>
+      </div>
       <dl class="felder">
         <div>
           <dt>Vorstellungsgrund</dt>
