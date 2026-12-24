@@ -131,6 +131,13 @@ button {
   }
 }
 
+/* Drucken geht nur mit JavaScript. Ohne wären Knopf und Reiter tot. */
+@media (scripting: none) {
+  .nur-mit-js {
+    display: none !important;
+  }
+}
+
 /* Blätter */
 
 .blatt {
@@ -157,33 +164,6 @@ button {
 .kopfblatt .untertitel {
   margin-top: 14px;
   font-size: 1.35rem;
-}
-
-/* Untertitel links, Druckknopf rechts. Reicht der Platz nicht, steht der Knopf darunter. */
-.kopfzeile {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 26px;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.kopfzeile > * {
-  min-width: 0; /* sonst ragt „Medizininformatik“ bei sehr großer Schrift hinaus */
-}
-
-.kopfzeile button {
-  margin: -8px 0;
-  padding: 8px 0; /* Tippfläche für den Finger, die Zeile bleibt trotzdem niedrig */
-  text-align: left;
-}
-
-/* Hält den Platz frei, bis drucken.ts den Knopf zeigt. Sonst würde die Seite am Handy springen. */
-@media (scripting: enabled) {
-  .kopfzeile button[hidden] {
-    display: block;
-    visibility: hidden;
-  }
 }
 
 .kopfblatt .felder {
@@ -431,6 +411,14 @@ figcaption {
   }
 }
 
+/* PDF-Export */
+
+#drucken {
+  margin: -8px 0;
+  padding: 8px 0; /* Tippfläche für den Finger */
+  text-align: left;
+}
+
 /* Laborbogen */
 
 .labor {
@@ -674,8 +662,13 @@ footer p {
   .register a {
     flex: 1 1 auto;
     justify-content: center;
-    padding: 0 4px;
+    padding: 0 2px;
     font-size: 0.9rem;
+  }
+
+  /* Sechs Reiter passen nur nebeneinander, wenn der letzte kurz ist. */
+  .nur-breit {
+    display: none;
   }
 
   .felder > div {
@@ -709,10 +702,10 @@ footer p {
 }
 
 /*
-  20em sind 320px, bei größer eingestellter Schrift entsprechend mehr.
+  22.4em sind 358px, bei größer eingestellter Schrift entsprechend mehr.
   Darunter braucht das Register zwei Zeilen und bleibt darum nicht mehr stehen.
 */
-@media screen and (max-width: 19.9em) {
+@media screen and (max-width: 22.4em) {
   .register {
     position: static;
     flex-wrap: wrap;
@@ -744,7 +737,7 @@ footer p {
   }
 
   .register,
-  .kopfzeile button,
+  #pdf-export,
   .ekg-regler input,
   .ekg-leiste button,
   figure,

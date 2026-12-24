@@ -40,18 +40,15 @@
       <a href="#projekte">Projekte</a>
       <a href="#skills">Skills</a>
       <a href="#kontakt">Kontakt</a>
+      <a href="#pdf-export" class="nur-mit-js">PDF<span class="nur-breit">-Export</span></a>
     </nav>
 
     <!-- Kopfblatt -->
     <header class="blatt kopfblatt" id="ueber-mich">
       <h1>Mehmet Akif Aslanoglu</h1>
-      <div class="kopfzeile">
-        <p class="untertitel">
-          Medizininformatik, <span class="zusammen">HTL Spengergasse Wien</span>
-        </p>
-        <!-- Ohne JavaScript bleibt der Knopf versteckt, siehe drucken.ts. -->
-        <button id="drucken" type="button" hidden>Als PDF speichern oder drucken</button>
-      </div>
+      <p class="untertitel">
+        Medizininformatik, <span class="zusammen">HTL Spengergasse Wien</span>
+      </p>
       <dl class="felder">
         <div>
           <dt>Vorstellungsgrund</dt>
@@ -483,6 +480,12 @@
         <h2>Kontakt: <span class="zusammen">so erreicht man mich</span></h2>
         <p><a href="mailto:asl230358@spengergasse.at">asl230358@spengergasse.at</a></p>
         <p><a href="https://github.com/salas1907">GitHub</a></p>
+      </section>
+
+      <!-- PDF-Export, der Knopf gehört zu drucken.ts -->
+      <section class="blatt nur-mit-js" id="pdf-export">
+        <h2>PDF-Export: <span class="zusammen">zum Ausdrucken</span></h2>
+        <p><button id="drucken" type="button">Als PDF speichern oder drucken</button></p>
       </section>
     </main>
 

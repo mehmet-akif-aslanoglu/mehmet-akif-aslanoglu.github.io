@@ -1,10 +1,12 @@
-// Knopf im Kopfblatt: öffnet den Druckdialog, dort kann man die Seite auch als PDF speichern.
+// Knopf ganz unten: öffnet den Druckdialog, dort kann man die Seite auch als PDF speichern.
 
 export function starteDrucken(): void {
-  const knopf = document.querySelector<HTMLButtonElement>('#drucken');
-  // Manche Browser in Apps können nicht drucken, dort bleibt der Knopf versteckt.
-  if (!knopf || typeof window.print !== 'function') return;
-
-  knopf.addEventListener('click', () => window.print());
-  knopf.hidden = false;
+  // Manche Browser in Apps können nicht drucken, dort fallen Blatt und Reiter weg.
+  if (typeof window.print !== 'function') {
+    for (const element of document.querySelectorAll('.nur-mit-js')) {
+      element.remove();
+    }
+    return;
+  }
+  document.querySelector('#drucken')?.addEventListener('click', () => window.print());
 }

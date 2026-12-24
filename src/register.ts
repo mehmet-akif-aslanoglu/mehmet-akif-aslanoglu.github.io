@@ -1,10 +1,17 @@
 // Markiert im Register die Karte des Abschnitts, der gerade zu sehen ist.
 
+function istZuSehen(karte: HTMLAnchorElement): boolean {
+  const abschnitt = document.querySelector(karte.hash);
+  return abschnitt !== null && abschnitt.getBoundingClientRect().top >= 0;
+}
+
 function findeAktiveKarte(karten: HTMLAnchorElement[]): HTMLAnchorElement {
-  // Ganz unten gilt die letzte Karte. Ihr Blatt ist zu kurz, um bis zur Leselinie zu kommen.
+  // Ganz unten sind die Blätter zu kurz, um bis zur Leselinie zu kommen.
+  // Dort gilt die angeklickte Karte, wenn ihr Blatt zu sehen ist, sonst die letzte.
   const nochZuScrollen = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
   if (window.scrollY > 0 && nochZuScrollen < 2) {
-    return karten[karten.length - 1];
+    const angeklickt = karten.find((karte) => karte.hash === location.hash);
+    return angeklickt && istZuSehen(angeklickt) ? angeklickt : karten[karten.length - 1];
   }
 
   // Ein Abschnitt ist aktiv, sobald seine Oberkante im oberen Drittel des Fensters steht.
@@ -35,5 +42,6 @@ export function starteRegister(): void {
 
   window.addEventListener('scroll', () => markiere(karten), { passive: true });
   window.addEventListener('resize', () => markiere(karten));
+  window.addEventListener('hashchange', () => markiere(karten)); // ganz unten scrollt ein Klick nichts mehr
   markiere(karten);
 }
