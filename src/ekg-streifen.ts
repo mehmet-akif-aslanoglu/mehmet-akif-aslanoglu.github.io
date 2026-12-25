@@ -1,8 +1,6 @@
 // Schreibt die EKG-Kurve auf das Papier und verbindet sie mit Regler und Knopf.
 
-import { gewaehlterRhythmus, zeigeSatz, zusatzZurBeschreibung } from './demo-rhythmen.ts';
-import { ersterSchlag, naechsterSchlag, spannungImSchlag } from './rhythmen.ts';
-import type { Rhythmus } from './rhythmen.ts';
+import { schlagabstand, spannung } from './ekg.ts';
 
 // Maße auf dem Papier in Millimetern
 const MM_PRO_SEKUNDE = 25;
@@ -24,7 +22,6 @@ const ANFANG_IM_SCHLAG = 0.6; // ein volles Papier beginnt in der Ruhe zwischen 
 /** Schreibt die Kurve wie ein EKG-Gerät von links nach rechts. */
 class Schreiber {
   herzfrequenz = 72; // vom Regler
-  rhythmus: Rhythmus = 'normal'; // von der Auswahl
   angehalten = false; // vom Knopf
   eingefroren = false; // mitten im Lauf angehalten, das Bild bleibt genau so stehen
   imBild = false;
@@ -35,13 +32,13 @@ class Schreiber {
 
   private spitze = 0; // Abstand der Schreibspitze zum linken Rand
   private seitR = 0; // Sekunden seit der letzten R-Zacke
-  private schlag = ersterSchlag('normal', 72); // wechselt nur an einer R-Zacke, sonst springt die Kurve
+  private frequenzImSchlag = 72; // wechselt nur an einer R-Zacke, sonst springt die Kurve
 
   // Kopie der Kurve beim Anhalten und die Stelle, an der es danach weitergeht
   private standbild = document.createElement('canvas');
   private standSpitze = 0;
   private standSeitR = 0;
-  private standSchlag = this.schlag;
+  private standFrequenz = 72;
 
   private letztesBild = 0; // Zeitpunkt in Millisekunden
   private naechstesBild = 0; // Nummer, unter der das Bild beim Browser bestellt ist
@@ -67,7 +64,7 @@ class Schreiber {
     this.standbild.getContext('2d')?.drawImage(canvas, 0, 0);
     this.standSpitze = this.spitze;
     this.standSeitR = this.seitR;
-    this.standSchlag = this.schlag;
+    this.standFrequenz = this.frequenzImSchlag;
   }
 
   /** Beginnt links und behält den Maßstab. Schmaleres Papier schneidet rechts etwas ab. */
@@ -82,16 +79,13 @@ class Schreiber {
 
     this.spitze = this.standSpitze;
     this.seitR = this.standSeitR;
-    this.schlag = this.standSchlag;
+    this.frequenzImSchlag = this.standFrequenz;
   }
 
-  /** Legt das Papier für den Ausdruck ein und hält an, damit darauf eine volle, normale Kurve steht. */
+  /** Legt das Papier für den Ausdruck ein und hält an, damit darauf eine volle Kurve steht. */
   legeDruckpapierEin(): void {
     cancelAnimationFrame(this.naechstesBild);
-    const gewaehlt = this.rhythmus;
-    this.rhythmus = 'normal';
     this.richteEin(DRUCKBREITE * DRUCKPIXEL, PAPIERHOEHE * DRUCKPIXEL, DRUCKSCHAERFE);
-    this.rhythmus = gewaehlt;
   }
 
   private richteEin(breite: number, hoehe: number, schaerfe: number): void {
@@ -116,8 +110,8 @@ class Schreiber {
   /** Schreibt das leere Papier auf einmal voll. */
   private beschreibeGanz(): void {
     this.spitze = 0;
-    this.schlag = ersterSchlag(this.rhythmus, this.herzfrequenz);
-    this.seitR = ANFANG_IM_SCHLAG * this.schlag.abstand;
+    this.frequenzImSchlag = this.herzfrequenz;
+    this.seitR = ANFANG_IM_SCHLAG * schlagabstand(this.herzfrequenz);
     this.schreibeBis(this.papierbreite);
   }
 
@@ -165,14 +159,15 @@ class Schreiber {
 
   private lassZeitVergehen(sekunden: number): void {
     this.seitR += sekunden;
-    if (this.seitR >= this.schlag.abstand) {
-      this.seitR -= this.schlag.abstand;
-      this.schlag = naechsterSchlag(this.schlag, this.rhythmus, this.herzfrequenz);
+    const abstandRR = schlagabstand(this.frequenzImSchlag);
+    if (this.seitR >= abstandRR) {
+      this.seitR -= abstandRR;
+      this.frequenzImSchlag = this.herzfrequenz;
     }
   }
 
   private ausschlag(): number {
-    return spannungImSchlag(this.seitR, this.schlag) * MM_PRO_MILLIVOLT;
+    return spannung(this.seitR, this.frequenzImSchlag) * MM_PRO_MILLIVOLT;
   }
 
   /** Beginnt 1 mm weiter links, sonst bleiben am Rand halb gelöschte Pixel stehen. */
@@ -205,18 +200,15 @@ function verbindeReglerUndKnopf(schreiber: Schreiber): void {
   const regler = finde<HTMLInputElement>('#herzfrequenz');
   const anzeige = finde<HTMLOutputElement>('#herzfrequenz-anzeige');
   const knopf = finde<HTMLButtonElement>('#ekg-knopf');
-  const auswahl = finde<HTMLFieldSetElement>('#rhythmen');
 
   const uebernimmWert = (): void => {
     schreiber.herzfrequenz = regler.valueAsNumber;
-    schreiber.rhythmus = gewaehlterRhythmus();
-    zeigeSatz(schreiber.rhythmus);
     anzeige.textContent = `${regler.value}/min`;
-    canvas.ariaLabel = `Synthetisches EKG, Ableitung II, ${regler.value} Schläge pro Minute${zusatzZurBeschreibung(schreiber.rhythmus)}`;
+    canvas.ariaLabel = `Synthetisches EKG, Ableitung II, ${regler.value} Schläge pro Minute`;
   };
 
   uebernimmWert(); // Firefox stellt den Regler nach dem Neuladen wieder her.
-  const stelleUm = (): void => {
+  regler.addEventListener('input', () => {
     if (schreiber.eingefroren) {
       return; // der neue Wert gilt erst ab „Weiter“
     }
@@ -224,9 +216,7 @@ function verbindeReglerUndKnopf(schreiber: Schreiber): void {
     if (schreiber.angehalten) {
       schreiber.legePapierEin(); // noch nie gestartet: Die stehende Kurve soll zur Anzeige passen.
     }
-  };
-  regler.addEventListener('input', stelleUm);
-  auswahl.addEventListener('change', stelleUm);
+  });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     schreiber.angehalten = true;

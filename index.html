@@ -93,32 +93,6 @@
         <button id="ekg-knopf" type="button">Anhalten</button>
         <span class="ekg-hinweis">Synthetisch, live berechnet</span>
       </div>
-
-      <!-- Auswahl des Rhythmus. Firefox würde ohne autocomplete="off" nach dem Neuladen die alte Wahl zeigen. -->
-      <fieldset class="rhythmen" id="rhythmen" aria-label="Rhythmus">
-        <div class="rhythmen-auswahl">
-          <label><input type="radio" name="rhythmus" value="normal" autocomplete="off" checked /> Normal</label>
-          <label><input type="radio" name="rhythmus" value="vorhofflimmern" autocomplete="off" /> Vorhofflimmern</label>
-          <label><input type="radio" name="rhythmus" value="extrasystole" autocomplete="off" /> Extrasystole</label>
-        </div>
-        <div class="rhythmen-saetze" aria-live="polite">
-          <p data-rhythmus="normal">
-            Normal (Sinusrhythmus): Vor jeder hohen Zacke steht eine kleine P-Welle, und die Abstände
-            sind gleich.
-          </p>
-          <p data-rhythmus="vorhofflimmern" hidden>
-            Vorhofflimmern: Die P-Wellen fehlen, die Grundlinie zittert, und die Abstände sind
-            unregelmäßig.
-          </p>
-          <p data-rhythmus="extrasystole" hidden>
-            Ventrikuläre Extrasystole: Ab und zu kommt ein breiter Schlag zu früh, ohne P-Welle davor.
-            Danach folgt eine längere Pause.
-          </p>
-        </div>
-        <p class="rhythmen-herkunft">
-          Die Merkmale stammen aus Fachquellen, die Kurven sind berechnet und kein Befund.
-        </p>
-      </fieldset>
     </section>
 
     <main>
