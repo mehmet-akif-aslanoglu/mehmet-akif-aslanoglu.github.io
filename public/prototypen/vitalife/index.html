@@ -9,10 +9,7 @@
   </head>
   <body>
     <header>
-      <p class="logo">
-        <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M0 24h14l4-6 5 6h4l4-20 6 32 5-18 3 6h15" /></svg>
-        <span><b>Vita</b><i>Life</i></span>
-      </p>
+      <img class="logo" src="logo.svg" alt="VitaLife" width="174" height="79" />
       <nav aria-label="VitaLife" hidden>
         <button type="button" data-seite="eingabe">Neue Werte einfügen</button>
         <button type="button" data-seite="diagramm">Diagramm anzeigen</button>
@@ -26,8 +23,22 @@
         <form>
           <label>Benutzername <input name="name" autocomplete="off" value="demo" required /></label>
           <label>Passwort <input name="passwort" type="password" autocomplete="off" value="demo" required /></label>
-          <button class="gross">Anmelden</button>
+          <p class="fehler" role="alert"></p>
+          <button>Anmelden</button>
         </form>
+        <p>Noch kein Konto? <button type="button" data-seite="registrierung">Registrieren</button></p>
+      </section>
+
+      <section id="registrierung" hidden>
+        <h1>Registrieren</h1>
+        <form>
+          <label>Benutzername <input name="name" autocomplete="off" required /></label>
+          <label>Passwort <input name="passwort" type="password" autocomplete="off" required /></label>
+          <p>Nur zum Ausprobieren, bitte kein echtes Passwort eingeben.</p>
+          <p class="fehler" role="alert"></p>
+          <button>Registrieren</button>
+        </form>
+        <p><button type="button" data-seite="anmeldung">Zurück zum Anmelden</button></p>
       </section>
 
       <section id="eingabe" hidden>
@@ -42,7 +53,7 @@
             <label>Uhrzeit <input name="zeit" type="time" required /></label>
           </div>
           <p class="fehler" role="alert"></p>
-          <button class="gross">Bestätigen</button>
+          <button>Bestätigen</button>
         </form>
       </section>
 
