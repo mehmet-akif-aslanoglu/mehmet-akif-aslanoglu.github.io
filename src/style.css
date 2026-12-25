@@ -1,6 +1,7 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import './demo-priodrop.css';
 @import './demo-rhythmen.css';
+@import './demo-labor.css';
 
 :root {
   --karton: #CBD8DF;        /* Hintergrund, der Aktendeckel */
