@@ -1,0 +1,10 @@
+/* Nur für das Fenster auf der Website: Schriften ohne Google. */
+@font-face { font-family: 'Syne'; src: url('syne.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Karla'; src: url('karla.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
+/* Die Tabelle war am Handy breiter als der Bildschirm. */
+@media (max-width: 640px) {
+  .labor-table { table-layout: fixed; width: 100%; min-width: 0 !important; }
+  .labor-table th, .labor-table td { padding: 12px 8px !important; overflow-wrap: anywhere; hyphens: auto; }
+  .labor-table th:nth-child(2), .labor-table td:nth-child(2) { width: 22%; }
+}

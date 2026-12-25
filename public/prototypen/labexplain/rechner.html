@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="fenster.css">
+  <meta charset="UTF-8">
+  <title>Rechner - LabExplain</title>
+  
+  
+  
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --card: #f0f2f8;
+      --border: #e2e6f0;
+      --text: #0f1624;
+      --muted: #6b7799;
+      --accent: #0d9e7a;
+      --accent-light: #e8f7f3;
+      --accent2: #3b63e8;
+      --accent2-light: #edf0ff;
+      --accent3: #e03050;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background: linear-gradient(155deg, #f7f8fc 50%, #e8f7f3 100%);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    main {
+      padding: 100px 20px 60px;
+      flex: 1;
+    }
+
+
+    /* Hauptcontainer */
+    main>h1,
+    main>p,
+    main>div {
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 72px;
+      height: 4px;
+      margin: 16px auto 0;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.9;
+    }
+
+    /* Statusmeldung */
+    #status-meldung {
+      text-align: center;
+      margin-bottom: 34px;
+      font-size: 0.95rem;
+      color: var(--muted) !important;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Formular-Blöcke */
+    main>div:not(#resultContainer) {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    main>div:not(#resultContainer):hover {
+      border-color: #d5ddeb;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Inputs + Selects */
+    select,
+    input[type="number"] {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-family: 'Karla', sans-serif;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(41, 105, 153, 0.12);
+    }
+
+    select:hover,
+    input[type="number"]:hover {
+      border-color: #cfd8ea;
+    }
+
+    /* Buttons-Container */
+    main div:has(button) {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px 0 0 !important;
+    }
+
+    /* Buttons */
+    .knopf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 170px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* Primärer Button */
+    main button:first-child {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(41, 105, 153, 0.25);
+    }
+
+    main button:first-child:hover {
+      background: #21567c;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(41, 105, 153, 0.32);
+    }
+
+    /* Sekundärer Button */
+    main button:last-child {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    main button:last-child:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Ergebnisbox */
+    #resultContainer {
+      margin-top: 28px !important;
+      background: var(--surface);
+      border: 1.5px solid var(--border) !important;
+      border-radius: 18px;
+      padding: 26px 24px !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #resultContainer::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+    }
+
+    #resultContainer p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Falls JS Klassen für Ergebnisse ergänzt */
+    #resultContainer.success {
+      border-color: rgba(41, 105, 153, 0.35) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    }
+
+    #resultContainer.warning {
+      border-color: rgba(217, 119, 6, 0.35) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+    }
+
+    #resultContainer.danger {
+      border-color: rgba(224, 48, 80, 0.35) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #fff6f8 100%);
+    }
+
+    /* Kleine Animation */
+    main>div,
+    #resultContainer,
+    h1,
+    #status-meldung {
+      animation: fadeUp 0.45s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      main {
+        padding: 90px 16px 40px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      main>div:not(#resultContainer) {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      #resultContainer {
+        padding: 20px 18px !important;
+        border-radius: 14px;
+      }
+
+      main button {
+        width: 100%;
+      }
+    }
+
+    /* ═══ NAV ═══ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      height: 68px;
+      background: rgba(247, 248, 252, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(13, 158, 122, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 7px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .nav-links .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 700;
+      margin-left: 10px;
+      padding: 8px 18px;
+      box-shadow: 0 2px 10px rgba(13, 158, 122, 0.25);
+    }
+
+    .nav-links .nav-cta:hover {
+      background: #0b8a6b !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      outline: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: var(--text);
+      border-radius: 999px;
+      transition: all 0.25s;
+    }
+
+    .nav-burger:hover,
+    .nav-burger:focus,
+    .nav-burger:active {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 20px;
+      z-index: 299;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile a {
+      display: block;
+      padding: 12px 0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-mobile a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-mobile a.active {
+      color: var(--accent);
+    }
+
+    @media(max-width:960px) {
+      .nav-links {
+        display: none !important;
+      }
+
+
+      .nav-links {
+        display: none !important;
+      }
+
+      .nav-burger {
+        display: flex !important;
+      }
+
+      .section {
+        padding: 64px 24px;
+      }
+
+      .hero {
+        padding: 100px 24px 64px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 36px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+    @media(max-width:640px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        padding: 0 20px;
+      }
+    }
+
+    footer {
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 44px 40px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+    }
+
+
+    /* ===== FIXES: responsive Header, Logo, Footer, Statusfarben ===== */
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main,
+    .section,
+    .legal-page {
+      flex: 1;
+    }
+
+    .nav {
+      height: 68px;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    .nav-logo-icon {
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: -.04em;
+    }
+
+    footer {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .result-badge.normal,
+    .status-normal {
+      background: #e8f7f3 !important;
+      color: #0d9e7a !important;
+      border-color: rgba(13, 158, 122, .25) !important;
+    }
+
+    .result-badge.warning,
+    .status-high {
+      background: #fff1f3 !important;
+      color: #e03050 !important;
+      border-color: rgba(224, 48, 80, .28) !important;
+    }
+
+    .result-badge.danger,
+    .status-low {
+      background: #edf0ff !important;
+      color: #3b63e8 !important;
+      border-color: rgba(59, 99, 232, .28) !important;
+    }
+
+    .ursache-box,
+    .handlung-box {
+      margin: 10px 0;
+    }
+
+    .ursache-box strong,
+    .handlung-box strong {
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .faq-contact {
+      display: none !important;
+    }
+
+    @media(max-width:1180px) {
+      .nav-inner {
+        padding: 0 22px !important;
+      }
+
+      .nav-links {
+        display: none !important;
+      }
+
+      .nav-burger {
+        display: flex !important;
+      }
+
+      .nav-mobile.open {
+        display: block !important;
+      }
+
+      .hero {
+        padding-top: 125px !important;
+      }
+
+      main {
+        padding-top: 105px !important;
+      }
+
+      .section {
+        padding-top: 120px !important;
+      }
+
+      .legal-hero {
+        padding-top: 120px !important;
+      }
+
+      footer {
+        padding: 36px 24px !important;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    @media(max-width:640px) {
+      .nav-logo {
+        font-size: 1.08rem !important;
+      }
+
+      .nav-logo-icon {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: .7rem !important;
+      }
+    }
+
+    .nav-burger {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px !important;
+    }
+
+    .nav-burger:hover {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .error-box {
+      background: #fff6f8;
+      border: 1.5px solid rgba(224, 48, 80, 0.25);
+      border-left: 5px solid #e03050;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .error-box h3 {
+      margin: 0 0 8px 0;
+      color: #e03050;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .error-box p {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      line-height: 1.6;
+    }
+
+    .status-message {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .status-message.success {
+      color: #0d9e7a;
+    }
+
+    .status-message.error {
+      color: #e03050;
+    }
+
+    .status-message.loading,
+    .status-message.info {
+      color: #6b7799;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="rechner.html" class="nav-logo">
+        <img src="logo.webp" alt="LabExplain" class="nav-logo-icon">
+        LabExplain
+      </a>
+      <ul class="nav-links">
+        <li><a href="infos.html">Laborwerte</a></li>
+        <li><a href="rechner.html" class="active">Rechner</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    
+    <a href="infos.html">Laborwerte</a>
+    <a href="rechner.html" class="active" onclick="toggleMenu()">Rechner</a>
+    
+    
+  </div>
+  <main>
+    <h1>Laborwert-Rechner</h1>
+
+    <p id="status-meldung" style="color: gray;">Lade Daten...</p>
+
+    <div>
+      <label for="ageGroup">Altersgruppe:</label>
+      <select id="ageGroup">
+        <option value="">-- Bitte auswählen --</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="gender">Geschlecht:</label>
+      <select id="gender">
+        <option value="">-- Geschlecht auswählen --</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="laborValue">Laborwert:</label>
+      <select id="laborValue">
+        <option value="">-- Zuerst Altersgruppe wählen --</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="measurement">Messwert:</label>
+      <input type="number" id="measurement" step="0.01" placeholder="z.B. 7.5">
+    </div>
+
+    <div>
+      <button class="knopf" onclick="analyzeValue()">Analysieren</button>
+      <button class="knopf" onclick="clearAnalyzer()">Zurücksetzen</button>
+    </div>
+
+    <div id="resultContainer" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;">
+      <p>Geben Sie Ihre Werte ein und klicken Sie "Analysieren"</p>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <a href="rechner.html" class="footer-logo">
+        <img src="logo.webp" alt="LabExplain" class="footer-logo-icon">
+        LabExplain
+      </a>
+      <div class="footer-links">
+        <a href="infos.html">Laborwerte</a><a href="rechner.html">Rechner</a>
+      </div>
+      <div class="footer-copy">Kein Ersatz für ärztliche Beratung · © 2025 LabExplain</div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================
+    // GLOBALE VARIABLEN
+    // ==========================
+    let alleLaborwerte = [];
+    let alleAltersgruppen = [];
+    let alleReferenzen = [];
+    let alleUrsachen = [];
+    let alleKategorien = [];
+    let alleGeschlechter = [];
+    let alleHandlungsempfehlungen = [];
+
+    function showStatus(type, title, message = '') {
+      const statusEl = document.getElementById('status-meldung');
+      if (!statusEl) return;
+
+      const icons = {
+        success: '✅',
+        error: '❌',
+        loading: '📡',
+        info: 'ℹ️'
+      };
+
+      statusEl.innerHTML = `
+        <span class="status-message ${type}">
+          <span>${icons[type] || 'ℹ️'}</span>
+          <span>
+            <strong>${escapeHtml(title)}</strong>${message ? ' ' + escapeHtml(message) : ''}
+          </span>
+        </span>
+      `;
+    }
+
+    function showError(message, title = 'Fehler') {
+      const resultContainer = document.getElementById('resultContainer');
+      if (!resultContainer) return;
+
+      resultContainer.className = 'danger';
+      resultContainer.innerHTML = `
+        <div class="error-box">
+          <h3>❌ ${escapeHtml(title)}</h3>
+          <p>${escapeHtml(message)}</p>
+        </div>
+      `;
+    }
+
+    // ==========================
+    // HILFSFUNKTION: FETCH MIT FEHLERBEHANDLUNG
+    // ==========================
+    async function fetchData(url, dataName) {
+      const statusEl = document.getElementById('status-meldung');
+      try {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        const data = await response.json();
+        if (statusEl) {
+          showStatus('success', `${dataName} geladen.`);
+        }
+        return data;
+      } catch (error) {
+        console.error(`Fehler beim Laden von ${dataName}:`, error);
+        if (statusEl) {
+          showStatus('error', `Fehler beim Laden von ${dataName}.`, 'Bitte später erneut versuchen.');
+        }
+        throw error;
+      }
+    }
+
+    // ==========================
+    // ALLE DATEN LADEN (6 ENDPUNKTE)
+    // ==========================
+    async function loadAllData() {
+      const statusEl = document.getElementById('status-meldung');
+      if (statusEl) {
+        showStatus('loading', 'Lade Daten...');
+      }
+
+      try {
+        const [labor, alters, referenzen, ursachen, kategorien, geschlechter, handlungsempfehlungen] = await Promise.all([
+          fetchData('daten/laborwerte.json', 'Laborwerte'),
+          fetchData('daten/altersgruppen.json', 'Altersgruppen'),
+          fetchData('daten/referenzbereich.json', 'Referenzbereiche'),
+          fetchData('daten/ursachen.json', 'Ursachen'),
+          fetchData('daten/kategorien.json', 'Kategorien'),
+          fetchData('daten/geschlechter.json', 'Geschlechter'),
+          fetchData('daten/handlungsempfehlungen.json', 'Handlungsempfehlungen')
+        ]);
+
+        alleLaborwerte = labor;
+        alleAltersgruppen = alters;
+        alleReferenzen = referenzen;
+        alleUrsachen = ursachen;
+        alleKategorien = kategorien;
+        alleGeschlechter = geschlechter;
+        alleHandlungsempfehlungen = handlungsempfehlungen;
+
+        if (statusEl) {
+          showStatus('success', `Daten geladen (${alleLaborwerte.length} Laborwerte)`);
+        }
+
+        // Dropdowns befüllen
+        fillAgeGroupSelect();
+        fillGenderSelect();
+        fillLaborwertSelect();   // Jetzt alle Laborwerte immer anzeigen
+
+        // Event-Listener für Analyse-Button usw.
+        const analyzeBtn = document.querySelector('.btn-primary');
+        if (analyzeBtn) analyzeBtn.onclick = analyzeValue;
+
+        const clearBtn = document.querySelector('.btn-secondary');
+        if (clearBtn) clearBtn.onclick = clearAnalyzer;
+
+        // Kategorien-Übersicht initialisieren
+        initializeCategories();
+
+      } catch (error) {
+        console.error('Fehler beim Laden der Daten:', error);
+        if (statusEl) {
+          showStatus('error', 'Fehler beim Laden der Daten.', 'Bitte Internetverbindung prüfen.');
+          showError('Die Daten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und lade die Seite neu.');
+        }
+        // Leere Dropdowns setzen
+        const selects = ['ageGroup', 'gender', 'laborValue'];
+        selects.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = '<option value="">-- Fehler --</option>';
+        });
+      }
+    }
+
+    // ==========================
+    // ALTERSGRUPPEN-DROPDOWN BEFÜLLEN
+    // ==========================
+    function fillAgeGroupSelect() {
+      const select = document.getElementById('ageGroup');
+      if (!select) return;
+      select.innerHTML = '<option value="">-- Altersgruppe auswählen --</option>';
+      alleAltersgruppen.forEach(group => {
+        const option = document.createElement('option');
+        option.value = group.id;
+        option.textContent = `${group.bezeichnung} (${group.alterVon}–${group.alterBis} Jahre)`;
+        select.appendChild(option);
+      });
+    }
+
+    // ==========================
+    // GESCHLECHT-DROPDOWN BEFÜLLEN
+    // ==========================
+    function fillGenderSelect() {
+      const select = document.getElementById('gender');
+      if (!select) return;
+
+      select.innerHTML = '<option value="">-- Geschlecht auswählen --</option>';
+
+      if (!alleGeschlechter || alleGeschlechter.length === 0) {
+        console.warn('Keine Geschlechter verfügbar');
+        return;
+      }
+
+      // Dynamisch aus der API geladene Geschlechter anbieten
+      alleGeschlechter.forEach(geschlecht => {
+        const option = document.createElement('option');
+        option.value = geschlecht.id;
+        option.textContent = geschlecht.bezeichnung;
+        select.appendChild(option);
+      });
+    }
+
+    // ==========================
+    // LABORWERT-DROPDOWN BEFÜLLEN (ALLE LABORWERTE)
+    // ==========================
+    function fillLaborwertSelect() {
+      const select = document.getElementById('laborValue');
+      if (!select) return;
+
+      if (!alleLaborwerte || alleLaborwerte.length === 0) {
+        select.innerHTML = '<option value="">-- Keine Laborwerte verfügbar --</option>';
+        return;
+      }
+
+      select.innerHTML = '<option value="">-- Laborwert auswählen --</option>';
+      alleLaborwerte.forEach(lw => {
+        const option = document.createElement('option');
+        option.value = lw.id;
+        option.textContent = `${lw.name}${lw.einheit ? ` (${lw.einheit})` : ''}`;
+        select.appendChild(option);
+      });
+    }
+
+    // ==========================
+    // ANALYSE-FUNKTION
+    // ==========================
+    function analyzeValue() {
+      const ageGroupId = document.getElementById('ageGroup').value;
+      const genderId = document.getElementById('gender').value;
+      const laborId = document.getElementById('laborValue').value;
+      const measurement = parseFloat(document.getElementById('measurement').value);
+
+      // DEBUG
+
+      if (!ageGroupId) {
+        showError('Bitte wählen Sie zuerst eine Altersgruppe aus.');
+        return;
+      }
+
+      if (!laborId) {
+        showError('Bitte wählen Sie einen Laborwert aus.');
+        return;
+      }
+
+      if(!genderId){
+        showError('Bitte wählen sie ein Geschlecht aus. ')
+        return;
+      }
+
+      if(isNaN(measurement)){
+        showError('Bitte geben Sie einen gültigen Messwert ein.');
+        return;
+      }
+
+      if(Number(measurement) <0 ){
+       showError('Der Messwert darf nicht negativ sein.');
+       return;
+     }
+
+
+      const labor = alleLaborwerte.find(lw => lw.id == laborId);
+      if (!labor) {
+        showError('Der ausgewählte Laborwert wurde nicht gefunden.');
+        return;
+      }
+
+      // Referenzbereich suchen
+      const ref = alleReferenzen.find(r => {
+        const laborMatch = r.laborwertId == laborId;
+        const altersMatch = r.altersgruppeId == ageGroupId;
+        const geschlechtMatch = r.geschlechtId == genderId ;
+
+        return laborMatch && altersMatch && geschlechtMatch;
+      });
+
+      if (!ref) {
+        const geschlechtText = genderId ? alleGeschlechter.find(g => g.id == genderId)?.bezeichnung || 'unbekannt' : 'unbekannt';
+        showError(`Kein Referenzbereich für ${labor.name}, Altersgruppe ${ageGroupId}${genderId ? ' und Geschlecht ' + geschlechtText : ''} vorhanden.`);
+        return;
+      }
+
+      let status = 'normal';
+      if (measurement < ref.minWert) status = 'danger';
+      else if (measurement > ref.maxWert) status = 'warning';
+
+      const typ = measurement < ref.minWert ? 'ERNIEDRIGT' : (measurement > ref.maxWert ? 'ERHOEHT' : null);
+
+      const ursachenListe = alleUrsachen.filter(u =>
+        u.laborwertId == laborId && u.typ === typ
+      );
+      const handlungsempfehlungenListe = alleHandlungsempfehlungen.filter(e => e.laborwertId == laborId && e.typ === typ);
+
+      // Ergebnis-HTML
+      let resultHTML = `
+        <div class="result-card ${status}">
+            <div class="result-header">
+                <span class="result-title">${escapeHtml(labor.name)}</span>
+                <span class="result-badge ${status}">
+                    ${status === 'normal' ? 'Normal' : status === 'warning' ? 'Erhöht' : 'Erniedrigt'}
+                </span>
+            </div>
+            <div class="result-value">
+                <div class="value-item">
+                    <span class="value-label">Ihr Messwert</span>
+                    <span class="value-data">${measurement} ${escapeHtml(labor.einheit || '')}</span>
+                </div>
+            </div>
+            <div class="reference-box">
+                <div class="reference-label">Normbereich</div>
+                <div class="reference-value">${ref.minWert} – ${ref.maxWert} ${escapeHtml(labor.einheit || '')}</div>
+            </div>
+    `;
+
+      if (status !== 'normal') {
+        resultHTML += `
+        <div class="collapsible active">
+            <div class="collapsible-header">
+                <span>Mögliche Ursachen</span>
+
+            </div>
+
+            <div class="collapsible-content">
+                ${ursachenListe.length > 0
+            ? `<ul style="margin-left: 20px;">
+                        ${ursachenListe.map(u => `
+                            <li>${escapeHtml(u.beschreibung || u.ursache || u.text || '')}</li>
+                        `).join('')}
+                       </ul>`
+            : `<p>Keine Ursachen in der Datenbank hinterlegt.</p>`
+          }
+            </div>
+        </div>
+
+        <div class="collapsible active">
+            <div class="collapsible-header">
+                <span>Handlungsempfehlungen</span>
+
+            </div>
+
+            <div class="collapsible-content">
+                ${handlungsempfehlungenListe.length > 0
+            ? `<ul style="margin-left: 20px;">
+                        ${handlungsempfehlungenListe.map(e => `
+                            <li>${escapeHtml(e.beschreibung || e.empfehlung || e.text || '')}</li>
+                        `).join('')}
+                       </ul>`
+            : `<p>Keine Handlungsempfehlungen in der Datenbank hinterlegt.</p>`
+          }
+
+                <p style="margin-top: 10px; font-size: 0.9em;">
+                    Hinweis: Diese Einschätzung ersetzt keine ärztliche Diagnose.
+                    Bei starken Beschwerden oder deutlich abweichenden Werten bitte ärztlich abklären lassen.
+                </p>
+            </div>
+        </div>
+    `;
+      }
+
+      resultHTML += `</div>`;
+      const resultContainer = document.getElementById('resultContainer');
+      resultContainer.className = status;
+      resultContainer.innerHTML = resultHTML;
+    }
+
+    function clearAnalyzer() {
+      document.getElementById('ageGroup').value = '';
+      document.getElementById('gender').value = '';
+      document.getElementById('laborValue').value = '';
+      document.getElementById('measurement').value = '';
+      const resultContainer = document.getElementById('resultContainer');
+      resultContainer.className = '';
+      resultContainer.innerHTML = `
+        <div class="empty-state">
+            <div class="empty-state-icon">📈</div>
+            <p>Geben Sie Ihre Werte ein und klicken Sie "Analysieren"</p>
+        </div>
+    `;
+    }
+
+    // ==========================
+    // KATEGORIEN-FUNKTIONEN (TAB 2)
+    // ==========================
+    function initializeCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      alleKategorien.forEach(kat => {
+        const laborInKat = alleLaborwerte.filter(lw => lw.kategorie?.id === kat.id);
+        const card = document.createElement('div');
+        card.className = 'category-card';
+        card.innerHTML = `
+            <div class="category-icon">📊</div>
+            <h3>${escapeHtml(kat.name)}</h3>
+            <p>${escapeHtml(kat.beschreibung || '')}</p>
+            <span class="category-count">${laborInKat.length} Werte</span>
+        `;
+        card.onclick = () => showCategoryDetail(kat.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function showCategoryDetail(kategorieId) {
+      const kategorie = alleKategorien.find(k => k.id == kategorieId);
+      if (!kategorie) return;
+
+      const laborwerte = alleLaborwerte.filter(lw => lw.kategorie?.id == kategorieId);
+
+      const overview = document.getElementById('categoryOverview');
+      const detail = document.getElementById('categoryDetails');
+      if (overview) overview.style.display = 'none';
+      if (detail) detail.classList.add('active');
+
+      const iconEl = document.getElementById('detailIcon');
+      if (iconEl) iconEl.textContent = '📊';
+      const titleEl = document.getElementById('detailTitle');
+      if (titleEl) titleEl.textContent = escapeHtml(kategorie.name);
+      const descEl = document.getElementById('detailDesc');
+      if (descEl) descEl.textContent = escapeHtml(kategorie.beschreibung || '');
+
+      const componentsContainer = document.getElementById('componentsContainer');
+      if (componentsContainer) {
+        componentsContainer.innerHTML = laborwerte.map(lw => `
+            <div class="component-card">
+                <div class="component-name">${escapeHtml(lw.name)}</div>
+                <div class="component-desc">${escapeHtml(lw.beschreibung || 'Keine Beschreibung')}</div>
+            </div>
+        `).join('');
+      }
+
+      populateReferenceTable(laborwerte);
+    }
+
+    function populateReferenceTable(laborwerte) {
+      const tbody = document.getElementById('referenceBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const kindGroup = alleAltersgruppen.find(g => g.bezeichnung === 'Kind');
+      const erwachsenerGroup = alleAltersgruppen.find(g => g.bezeichnung === 'Erwachsener');
+      const seniorGroup = alleAltersgruppen.find(g => g.bezeichnung === 'Senior');
+      const kindId = kindGroup ? kindGroup.id : 1;
+      const erwachsenerId = erwachsenerGroup ? erwachsenerGroup.id : 2;
+      const seniorId = seniorGroup ? seniorGroup.id : 3;
+
+      // Geschlechter-IDs ermitteln
+      const maennlichGeschlecht = alleGeschlechter.find(g => g.bezeichnung?.toLowerCase().includes('männlich') || g.bezeichnung?.toLowerCase().includes('m'));
+      const weiblichGeschlecht = alleGeschlechter.find(g => g.bezeichnung?.toLowerCase().includes('weiblich') || g.bezeichnung?.toLowerCase().includes('w'));
+      const maennlichId = maennlichGeschlecht ? maennlichGeschlecht.id : null;
+      const weiblichId = weiblichGeschlecht ? weiblichGeschlecht.id : null;
+
+      laborwerte.forEach(labor => {
+        const getRef = (ageGroupId, geschlechtId = null) => {
+          const ref = alleReferenzen.find(r =>
+            r.laborwertId == labor.id &&
+            r.altersgruppeId == ageGroupId &&
+            (geschlechtId === null ? (r.geschlechtId == 0 || r.geschlechtId === null) : r.geschlechtId == geschlechtId)
+          );
+          return ref ? `${ref.minWert}–${ref.maxWert}` : '–';
+        };
+
+        const kindRef = getRef(kindId);
+        const erwachsenerMale = getRef(erwachsenerId, maennlichId);
+        const erwachsenerFemale = getRef(erwachsenerId, weiblichId);
+        const erwachsenerRef = (erwachsenerMale !== '–' && erwachsenerFemale !== '–') ? `${erwachsenerMale} (♂), ${erwachsenerFemale} (♀)` : (erwachsenerMale !== '–' ? erwachsenerMale : erwachsenerFemale);
+        const seniorMale = getRef(seniorId, maennlichId);
+        const seniorFemale = getRef(seniorId, weiblichId);
+        const seniorRef = (seniorMale !== '–' && seniorFemale !== '–') ? `${seniorMale} (♂), ${seniorFemale} (♀)` : (seniorMale !== '–' ? seniorMale : seniorFemale);
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><strong>${escapeHtml(labor.name)}</strong></td>
+            <td>${kindRef}</td>
+            <td>–</td> <!-- Jugendliche Spalte -->
+            <td>${erwachsenerRef}</td>
+            <td>${seniorRef}</td>
+            <td>${escapeHtml(labor.einheit || '')}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function showCategories() {
+      const overview = document.getElementById('categoryOverview');
+      const detail = document.getElementById('categoryDetails');
+      if (overview) overview.style.display = 'block';
+      if (detail) detail.classList.remove('active');
+    }
+
+    // ==========================
+    // HELFER: XSS-SCHUTZ
+    // ==========================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==========================
+    // FILTERBUTTONS
+    // ==========================
+    function setupFilterButtons() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          buttons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          // Optional: Tabelle nach Altersgruppe filtern
+        });
+      });
+    }
+
+    // ==========================
+    // START
+    // ==========================
+    window.onload = () => {
+      loadAllData();
+      setupFilterButtons();
+
+      // Globale Funktionen für onclick-Aufrufe bereitstellen
+      window.analyzeValue = analyzeValue;
+      window.clearAnalyzer = clearAnalyzer;
+      window.showCategories = showCategories;
+    };
+    function toggleMenu() { const b = document.getElementById('burger'), m = document.getElementById('mobileNav'); b.classList.toggle('open'); m.classList.toggle('open'); }
+    function faq(btn) { const item = btn.closest('.faq-item'), body = item.querySelector('.faq-body'), open = item.classList.contains('open'); document.querySelectorAll('.faq-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-body').classList.remove('open'); }); if (!open) { item.classList.add('open'); body.classList.add('open'); } }
+  </script>
+<script src="fenster.js"></script>
+</body>
+
+</html>

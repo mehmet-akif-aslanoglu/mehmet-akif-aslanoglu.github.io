@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>VitaLife, nachgebaut</title>
+    <link rel="stylesheet" href="vitalife.css" />
+  </head>
+  <body>
+    <header>
+      <p class="logo">
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M0 24h14l4-6 5 6h4l4-20 6 32 5-18 3 6h15" /></svg>
+        <span><b>Vita</b><i>Life</i></span>
+      </p>
+      <nav aria-label="VitaLife" hidden>
+        <button type="button" data-seite="eingabe">Neue Werte einfügen</button>
+        <button type="button" data-seite="diagramm">Diagramm anzeigen</button>
+        <button type="button" data-seite="anmeldung">Abmelden</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="anmeldung">
+        <h1>Anmelden</h1>
+        <form>
+          <label>Benutzername <input name="name" autocomplete="off" value="demo" required /></label>
+          <label>Passwort <input name="passwort" type="password" autocomplete="off" value="demo" required /></label>
+          <button class="gross">Anmelden</button>
+        </form>
+      </section>
+
+      <section id="eingabe" hidden>
+        <h1>Neue Werte einfügen</h1>
+        <form>
+          <div class="reihe">
+            <label>Blutdruck oben (Sys) <span><input name="sys" type="number" inputmode="numeric" min="50" max="260" required /> mmHg</span></label>
+            <label>Blutdruck unten (Dia) <span><input name="dia" type="number" inputmode="numeric" min="30" max="160" required /> mmHg</span></label>
+            <label>Puls <span><input name="puls" type="number" inputmode="numeric" min="20" max="250" required /> pro Minute</span></label>
+            <label>Temperatur <span><input name="temperatur" type="number" inputmode="decimal" min="30" max="45" step="0.1" required /> °C</span></label>
+            <label>Datum <input name="datum" type="date" required /></label>
+            <label>Uhrzeit <input name="zeit" type="time" required /></label>
+          </div>
+          <p class="fehler" role="alert"></p>
+          <button class="gross">Bestätigen</button>
+        </form>
+      </section>
+
+      <section id="diagramm" hidden>
+        <p class="meldung" role="status"></p>
+        <h1>Blutdruck und Puls</h1>
+        <div class="kurven" id="kreislauf"></div>
+        <h1>Temperatur</h1>
+        <div class="kurven" id="temperatur"></div>
+      </section>
+    </main>
+    <script src="vitalife.js"></script>
+  </body>
+</html>

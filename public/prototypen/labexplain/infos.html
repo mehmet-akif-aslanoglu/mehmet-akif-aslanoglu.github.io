@@ -1,0 +1,1501 @@
+<!Doctype html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="fenster.css">
+  <meta charset="UTF-8">
+  <title>Laborwerte verstehen - LabExplain</title>
+  <style>
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* greek */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* greek */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* greek */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    /* greek */
+    
+    /* latin-ext */
+    
+    /* latin */
+    
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --card: #f0f2f8;
+      --border: #e2e6f0;
+      --text: #0f1624;
+      --muted: #6b7799;
+      --accent: #0d9e7a;
+      --accent-light: #e8f7f3;
+      --accent2: #3b63e8;
+      --accent2-light: #edf0ff;
+      --accent3: #e03050;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    main {
+      padding: 100px 20px 60px;
+      flex: 1;
+    }
+
+    body {
+      background: linear-gradient(155deg, #f7f8fc 50%, #e8f7f3 100%);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+
+      margin: 0;
+    }
+    main > h1,
+    main > label,
+    main > input,
+    main > div:not(.nav-mobile),
+    main > p {
+      width: 100%;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 72px;
+      height: 4px;
+      margin: 16px auto 0;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Label */
+    label {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* Suchfeld */
+    input[type="text"] {
+      display: block;
+      width: 100%;
+      max-width: 1000px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 1rem;
+      font-family: 'Karla', sans-serif;
+      outline: none;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      transition: all 0.18s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(41, 105, 153, 0.12);
+      background: #fff;
+    }
+
+    input[type="text"]:hover {
+      border-color: #cfd8ea;
+    }
+
+    /* Button-Leiste */
+    body > div:first-of-type {
+      max-width: 1000px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+      margin-bottom: 22px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Buttons */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* "Alle"-Button hervorheben */
+
+    button:first-child:hover {
+      background: #21567c;
+      border-color: #21567c;
+      color: #fff;
+    }
+
+    /* Statusmeldungen */
+    #status-meldung,
+    #allesAnzeigen {
+      max-width: 1000px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    #status-meldung {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    #allesAnzeigen {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Ergebnisbereich */
+    #ergebnis {
+      max-width: 1000px;
+      margin: 22px auto 40px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Falls JS einzelne Ergebnis-Karten einfügt */
+    .result-card,
+    .labor-card,
+    .eintrag,
+    .ergebnis-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .result-card:hover,
+    .labor-card:hover,
+    .eintrag:hover,
+    .ergebnis-item:hover {
+      border-color: #d3dced;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .result-card h2,
+    .result-card h3,
+    .labor-card h2,
+    .labor-card h3,
+    .eintrag h2,
+    .eintrag h3,
+    .ergebnis-item h2,
+    .ergebnis-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .result-card p,
+    .labor-card p,
+    .eintrag p,
+    .ergebnis-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Falls Ergebnisse nur als normale divs ohne Klassen eingefügt werden */
+    #ergebnis > div {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    #ergebnis > div:hover {
+      border-color: #d3dced;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    /* Texte in dynamischen Ergebnissen */
+    #ergebnis h2,
+    #ergebnis h3,
+    #ergebnis strong {
+      color: var(--text);
+    }
+
+    #ergebnis p,
+    #ergebnis span,
+    #ergebnis li {
+      color: var(--muted);
+    }
+
+    /* Animation */
+    h1,
+    label,
+    input,
+    body > div:first-of-type,
+    #status-meldung,
+    #allesAnzeigen,
+    #ergebnis {
+      animation: fadeUp 0.45s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 80px 16px 40px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      body > div:first-of-type {
+        padding: 16px;
+        gap: 10px;
+      }
+
+      button {
+        flex: 1 1 calc(50% - 10px);
+      }
+
+      #ergebnis > div,
+      .result-card,
+      .labor-card,
+      .eintrag,
+      .ergebnis-item {
+        padding: 16px 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      button {
+        flex: 1 1 100%;
+      }
+
+      input[type="text"] {
+        padding: 13px 14px;
+      }
+    }
+    /* ═══ NAV ═══ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      height: 68px;
+      background: rgba(247, 248, 252, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 7px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .nav-links .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 700;
+      margin-left: 10px;
+      padding: 8px 18px;
+      box-shadow: 0 2px 10px rgba(13, 158, 122, 0.25);
+    }
+
+    .nav-links .nav-cta:hover {
+      background: #0b8a6b !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 20px;
+      z-index: 299;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile a {
+      display: block;
+      padding: 12px 0;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-mobile a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-mobile a.active {
+      color: var(--accent);
+    }
+    @media(max-width:960px) {
+      .nav-links {
+        display: none !important;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .section {
+        padding: 64px 24px;
+      }
+
+      .hero {
+        padding: 100px 24px 64px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 36px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+    @media(max-width:640px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        padding: 0 20px;
+      }
+    }
+    footer {
+      background: var(--text);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 44px 40px;
+      margin-top: 60px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+    }
+    .filter-btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background-color: #e0e0e0;
+      color: #333;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 4px;
+    }
+
+    .filter-btn:hover {
+      background-color: #cfcfcf;
+    }
+
+    /* Aktiver Button */
+    button.active-btn {
+      background-color: #0b8a6b ;
+      color: white;
+      font-weight: bold;
+    }
+    .labor-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .labor-table th,
+    .labor-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .labor-table th {
+      background: var(--accent-light);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+    }
+
+    .labor-table tr {
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .labor-table tbody tr:hover {
+      background: #f3faf8;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+
+      background: transparent;
+      backdrop-filter: none;
+
+      justify-content: center;
+      align-items: flex-start;
+
+      padding: 40px 20px;
+      overflow-y: auto;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      width: 100%;
+      max-width: 700px;
+
+      max-height: 85vh;
+      overflow-y: auto;
+
+      padding: 32px;
+      border-radius: 18px;
+
+      box-shadow: 0 20px 60px rgba(15, 22, 36, 0.18);
+
+      position: relative;
+      animation: modalFade 0.25s ease;
+
+      border: none;
+      outline: none;
+    }
+    .handlung-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 22, 36, 0.04);
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <main>
+<h1>Laborwerte Suche</h1>
+<label for="input">Laborwert suchen:</label>
+<input id="input" type="text" placeholder="Name des Laborwertes" oninput="localSearch()">
+<br>
+<br>
+<div>
+  <button class="filter-btn active-btn" onclick="setActive(this); displayResults(alleLaborwerte)">Alle</button>
+  <button class="filter-btn" onclick="setActive(this); grouping(1)">Blutbild</button>
+  <button class="filter-btn" onclick="setActive(this); grouping(4)">Leber & Niere</button>
+  <button class="filter-btn" onclick="setActive(this); grouping(5)">Vitamine</button>
+</div>
+<p id="status-meldung" class="loading">Lade Daten vom Server...</p>
+<p id="allesAnzeigen" class="allesLoaden"></p>
+<div id="ergebnis"></div>
+
+<div id="laborModal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <h2 id="modalName"></h2>
+    <hr>
+
+    <p><strong>Beschreibung:</strong> <span id="modalBeschreibung"></span></p>
+    <p><strong>Einheit:</strong> <span id="modalEinheit"></span></p>
+    <hr>
+    <p><strong>Mögliche Ursachen:</strong> 
+      <br>
+      <span id="modalUrsachen"></span></p>
+    <hr>
+    <div>
+      <strong>Handlungsempfehlungen:</strong>
+      <div id="modalHandlungen"></div>
+    </div>
+<br>
+<hr>
+    <div>
+      <strong>Zusatzinfo:</strong>
+      <div id="modalZusatzinfo"></div>
+    </div>
+  </div>
+</div>
+
+ <nav class="nav">
+    <div class="nav-inner">
+      <a href="rechner.html" class="nav-logo">
+        <img src="logo.webp" alt="LabExplain" class="nav-logo-icon">
+        LabExplain
+      </a>
+      <ul class="nav-links">
+        <li><a href="infos.html" class="active">Laborwerte</a></li>
+        <li><a href="rechner.html">Rechner</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    
+    <a href="infos.html" class="active" onclick="toggleMenu()">Laborwerte</a>
+    <a href="rechner.html" onclick="toggleMenu()">Rechner</a>
+    
+    
+  </div>
+  </main>
+    <footer>
+    <div class="footer-inner">
+      <a href="rechner.html" class="footer-logo">
+        <img src="logo.webp" alt="LabExplain" class="footer-logo-icon">
+        LabExplain
+      </a>
+      <div class="footer-links">
+        <a href="infos.html">Laborwerte</a><a href="rechner.html">Rechner</a>
+      </div>
+      <div class="footer-copy">Kein Ersatz für ärztliche Beratung · © 2025 LabExplain</div>
+    </div>
+  </footer>
+
+<script >
+  let alleLaborwerte = [];
+  let handlungenMap = new Map();
+  let alleHandlungsempfehlungen = [];
+
+  /* =========================
+     ZUSATZINFOS
+  ========================= */
+
+  const zusatzInfos = {
+
+    1: `
+<b>Was ist das?</b><br>
+Hämoglobin transportiert Sauerstoff im Blut.<br><br>
+<b>Wo wird es gebildet?</b><br>
+Im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Fleisch, Spinat, Linsen, Bohnen.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Eisenmangel, Blutverlust, Rauchen.
+`,
+
+    2: `
+<b>Was ist das?</b><br>
+Erythrozyten sind rote Blutkörperchen.<br><br>
+<b>Wo werden sie gebildet?</b><br>
+Im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Eisen, Vitamin B12, Folsäure.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Blutverlust, Vitaminmangel.
+`,
+
+    3: `
+<b>Was ist das?</b><br>
+Hämatokrit zeigt den Anteil roter Blutkörperchen im Blut.<br><br>
+<b>Wo entsteht das?</b><br>
+Durch die Menge der Erythrozyten im Blut.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Eisenreiche Nahrung und Wasser.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Flüssigkeitsmangel oder Blutarmut.
+`,
+
+    4: `
+<b>Was ist das?</b><br>
+Leukozyten sind weiße Blutkörperchen zur Abwehr von Krankheiten.<br><br>
+<b>Wo werden sie gebildet?</b><br>
+Im Knochenmark und Lymphsystem.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Vitamin C, Eiweiß, Zink.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Infektionen, Stress, Entzündungen.
+`,
+
+    5: `
+<b>Was ist das?</b><br>
+Thrombozyten sind Blutplättchen zur Blutgerinnung.<br><br>
+<b>Wo werden sie gebildet?</b><br>
+Im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Vitamin K, Eisen, B12.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Blutungen, Infektionen, Erkrankungen.
+`,
+
+    6: `
+<b>Was ist das?</b><br>
+MCV zeigt die Größe roter Blutkörperchen.<br><br>
+<b>Wo entsteht das?</b><br>
+Bei der Blutbildung im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Vitamin B12 und Folsäure.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Vitaminmangel, Eisenmangel.
+`,
+
+    7: `
+<b>Was ist das?</b><br>
+MCH zeigt den Hämoglobingehalt roter Blutkörperchen.<br><br>
+<b>Wo entsteht das?</b><br>
+Im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Eisenreiche Nahrung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Eisenmangel oder Blutarmut.
+`,
+
+    8: `
+<b>Was ist das?</b><br>
+Retikulozyten sind junge rote Blutkörperchen.<br><br>
+<b>Wo werden sie gebildet?</b><br>
+Im Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Eisen, Vitamin B12, Folsäure.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Blutverlust oder gesteigerte Blutbildung.
+`,
+
+    9: `
+<b>Was ist das?</b><br>
+Glukose ist der wichtigste Energielieferant des Körpers.<br><br>
+<b>Wo entsteht sie?</b><br>
+In der Leber und aus Nahrung.<br><br>
+<b>Welche Lebensmittel enthalten das?</b><br>
+Brot, Reis, Obst, Zucker.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Ernährung, Diabetes, Sport.
+`,
+
+    10: `
+<b>Was ist das?</b><br>
+HbA1c zeigt den Langzeitblutzucker.<br><br>
+<b>Wo entsteht das?</b><br>
+Im Blut durch Zuckerbindung an Hämoglobin.<br><br>
+<b>Welche Lebensmittel beeinflussen das?</b><br>
+Zuckerreiche Nahrung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Diabetes und Ernährung.
+`,
+
+    11: `
+<b>Was ist das?</b><br>
+Cholesterin ist ein Fettstoff für Hormone und Zellen.<br><br>
+<b>Wo wird es gebildet?</b><br>
+Vor allem in der Leber.<br><br>
+<b>Welche Lebensmittel enthalten das?</b><br>
+Eier, Butter, Fleisch.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Ernährung und Bewegung.
+`,
+
+    12: `
+<b>Was ist das?</b><br>
+LDL transportiert Cholesterin im Körper.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Leber.<br><br>
+<b>Welche Lebensmittel erhöhen es?</b><br>
+Fast Food und fettige Speisen.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Rauchen, Ernährung, Übergewicht.
+`,
+
+    13: `
+<b>Was ist das?</b><br>
+HDL transportiert Cholesterin zurück zur Leber.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In Leber und Darm.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Fisch, Nüsse, Olivenöl.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Sport und Ernährung.
+`,
+
+    14: `
+<b>Was ist das?</b><br>
+Triglyzeride sind Speicherfette.<br><br>
+<b>Wo werden sie gebildet?</b><br>
+In Leber und Fettgewebe.<br><br>
+<b>Welche Lebensmittel erhöhen sie?</b><br>
+Zucker und Alkohol.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Übergewicht und Diabetes.
+`,
+
+    15: `
+<b>Was ist das?</b><br>
+Harnsäure entsteht beim Purinabbau.<br><br>
+<b>Wo entsteht sie?</b><br>
+Vor allem in der Leber.<br><br>
+<b>Welche Lebensmittel erhöhen sie?</b><br>
+Fleisch, Alkohol, Meeresfrüchte.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Gicht und Nierenerkrankungen.
+`,
+
+    16: `
+<b>Was ist das?</b><br>
+TSH steuert die Schilddrüse.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Hirnanhangsdrüse.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Jodhaltige Lebensmittel wie Fisch.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Schilddrüsenerkrankungen und Stress.
+`,
+
+    17: `
+<b>Was ist das?</b><br>
+Freies T3 ist ein Schilddrüsenhormon.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Schilddrüse.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Jod und Selen aus Fisch und Nüssen.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Schilddrüsenerkrankungen.
+`,
+
+    18: `
+<b>Was ist das?</b><br>
+Freies T4 ist ein Schilddrüsenhormon.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Schilddrüse.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Jodhaltige Nahrung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Schilddrüsenprobleme.
+`,
+
+    19: `
+<b>Was ist das?</b><br>
+Anti-TPO sind Antikörper gegen die Schilddrüse.<br><br>
+<b>Wo entstehen sie?</b><br>
+Im Immunsystem.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Selen und entzündungsarme Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Hashimoto und Autoimmunerkrankungen.
+`,
+
+    20: `
+<b>Was ist das?</b><br>
+GOT ist ein Leber- und Muskelenzym.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In Leber, Herz und Muskeln.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Gemüse und alkoholarme Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Lebererkrankungen und Alkohol.
+`,
+
+    21: `
+<b>Was ist das?</b><br>
+GPT ist ein Leberenzym.<br><br>
+<b>Wo wird es gebildet?</b><br>
+Vor allem in der Leber.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Gemüse und wenig Alkohol.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Fettleber oder Medikamente.
+`,
+
+    22: `
+<b>Was ist das?</b><br>
+GGT ist ein Leber- und Gallenwert.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In Leber und Gallenwegen.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Gesunde Ernährung und wenig Alkohol.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Alkohol und Leberprobleme.
+`,
+
+    23: `
+<b>Was ist das?</b><br>
+Bilirubin entsteht beim Abbau roter Blutkörperchen.<br><br>
+<b>Wo entsteht es?</b><br>
+In der Milz und Leber.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Leberfreundliche Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Lebererkrankungen und Gallenstau.
+`,
+
+    24: `
+<b>Was ist das?</b><br>
+Kreatinin zeigt die Nierenfunktion.<br><br>
+<b>Wo entsteht es?</b><br>
+In den Muskeln.<br><br>
+<b>Welche Lebensmittel beeinflussen das?</b><br>
+Fleischreiche Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Nierenerkrankungen und Muskelmasse.
+`,
+
+    25: `
+<b>Was ist das?</b><br>
+Harnstoff entsteht beim Eiweißabbau.<br><br>
+<b>Wo entsteht er?</b><br>
+In der Leber.<br><br>
+<b>Welche Lebensmittel beeinflussen das?</b><br>
+Eiweißreiche Nahrung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Nierenfunktion und Ernährung.
+`,
+
+    26: `
+<b>Was ist das?</b><br>
+eGFR zeigt die Filterleistung der Nieren.<br><br>
+<b>Wo entsteht das?</b><br>
+Berechnet aus Kreatininwerten.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Viel Wasser und gesunde Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Nierenerkrankungen.
+`,
+
+    27: `
+<b>Was ist das?</b><br>
+Vitamin D stärkt Knochen und Immunsystem.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Haut durch Sonnenlicht.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Fisch, Eier und Milchprodukte.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Sonnenlicht und Ernährung.
+`,
+
+    28: `
+<b>Was ist das?</b><br>
+Vitamin B12 ist wichtig für Nerven und Blutbildung.<br><br>
+<b>Wo wird es aufgenommen?</b><br>
+Im Darm.<br><br>
+<b>Welche Lebensmittel enthalten das?</b><br>
+Fleisch, Eier und Milchprodukte.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Vegane Ernährung und Darmprobleme.
+`,
+
+    29: `
+<b>Was ist das?</b><br>
+Folsäure ist wichtig für Zellteilung.<br><br>
+<b>Wo wird sie aufgenommen?</b><br>
+Im Dünndarm.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Grünes Gemüse und Hülsenfrüchte.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Schwangerschaft und Ernährung.
+`,
+
+    30: `
+<b>Was ist das?</b><br>
+Ferritin zeigt die Eisenspeicher.<br><br>
+<b>Wo wird es gespeichert?</b><br>
+In Leber und Knochenmark.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Fleisch, Linsen, Spinat.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Eisenmangel und Entzündungen.
+`,
+
+    31: `
+<b>Was ist das?</b><br>
+Serum-Eisen zeigt freies Eisen im Blut.<br><br>
+<b>Wo entsteht das?</b><br>
+Durch Eisenaufnahme im Darm.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Fleisch und Hülsenfrüchte.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Ernährung und Tageszeit.
+`,
+
+    32: `
+<b>Was ist das?</b><br>
+Magnesium ist wichtig für Muskeln und Nerven.<br><br>
+<b>Wo wird es aufgenommen?</b><br>
+Im Darm.<br><br>
+<b>Welche Lebensmittel enthalten das?</b><br>
+Nüsse, Bananen, Vollkorn.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Stress und Ernährung.
+`,
+
+    33: `
+<b>Was ist das?</b><br>
+CRP ist ein Entzündungsmarker.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In der Leber.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Entzündungsarme Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Infektionen und Entzündungen.
+`,
+
+    34: `
+<b>Was ist das?</b><br>
+BSG zeigt Entzündungen im Körper.<br><br>
+<b>Wo entsteht das?</b><br>
+Durch Veränderungen im Blut.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Gesunde Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Infektionen und Krankheiten.
+`,
+
+    35: `
+<b>Was ist das?</b><br>
+Procalcitonin ist ein Marker für bakterielle Infektionen.<br><br>
+<b>Wo wird es gebildet?</b><br>
+In verschiedenen Körperzellen.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Immunsystemstärkende Nahrung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Bakterielle Infektionen.
+`,
+
+    36: `
+<b>Was ist das?</b><br>
+Interleukin-6 ist ein Entzündungsbotenstoff.<br><br>
+<b>Wo wird es gebildet?</b><br>
+Von Immunzellen.<br><br>
+<b>Welche Lebensmittel helfen?</b><br>
+Antientzündliche Ernährung.<br><br>
+<b>Was beeinflusst den Wert?</b><br>
+Schwere Entzündungen und Infektionen.
+`
+  };
+
+  /* =========================
+     TABELLE
+  ========================= */
+
+  function displayResults(items) {
+
+    const ergebnis =
+            document.getElementById("ergebnis");
+
+    ergebnis.innerHTML = "";
+
+    let tableHTML = `
+
+    <table class="labor-table">
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Einheit</th>
+          <th>Beschreibung</th>
+        </tr>
+      </thead>
+
+      <tbody>
+  `;
+
+    items.forEach(item => {
+
+      tableHTML += `
+
+      <tr onclick="openModal(${item.id})">
+
+        <td>
+          <strong>${item.name}</strong>
+        </td>
+
+        <td>
+          ${item.einheit}
+        </td>
+
+        <td>
+          ${item.beschreibung}
+        </td>
+
+      </tr>
+    `;
+    });
+
+    tableHTML += `
+      </tbody>
+    </table>
+  `;
+
+    ergebnis.innerHTML = tableHTML;
+  }
+
+  /* =========================
+     SUCHE
+  ========================= */
+
+  function localSearch() {
+
+    const input =
+            document
+                    .getElementById("input")
+                    .value
+                    .toLowerCase();
+
+    const filtered =
+            alleLaborwerte.filter(item =>
+                    item.name.toLowerCase().includes(input)
+            );
+
+    displayResults(filtered);
+  }
+
+  /* =========================
+     DATEN LADEN
+  ========================= */
+
+  let refrenzbereicheCache = {};
+
+  async function init() {
+
+    const status =
+            document.getElementById("status-meldung");
+
+    try {
+
+      const [laborwerteResponse, handlungenResponse, ursachenResponse] = await Promise.all([
+        fetch("daten/laborwerte.json"),
+        fetch("daten/handlungsempfehlungen.json"),
+        fetch("daten/ursachen.json")
+      ]);
+
+      if (!laborwerteResponse.ok || !handlungenResponse.ok || !ursachenResponse.ok) {
+        throw new Error("Fehler beim Laden der API");
+      }
+
+      alleLaborwerte = await laborwerteResponse.json();
+      alleHandlungsempfehlungen = await handlungenResponse.json();
+      alleUrsachen = await ursachenResponse.json();
+
+      handlungenMap = new Map(
+              alleHandlungsempfehlungen.map(item => [item.id, item])
+      );
+
+      ursachenMap = new Map(
+              alleUrsachen.map(item => [item.id, item])
+      );
+
+      status.textContent =
+              "Bereit. Alle Werte geladen.";
+
+      displayResults(alleLaborwerte);
+
+    } catch (e) {
+
+      console.error("Fehler:", e);
+
+      status.textContent =
+              "Fehler beim Laden der Datenbank.";
+
+      displayResults([]);
+    }
+  }
+
+
+  /* =========================
+     FILTER
+  ========================= */
+
+  function grouping(id) {
+
+    const filtered =
+            alleLaborwerte.filter(
+                    item => item.kategorieId === id
+            );
+
+    displayResults(filtered);
+  }
+
+  /* =========================
+     BUTTON AKTIV
+  ========================= */
+
+  function setActive(button) {
+
+    let buttons =
+            document.querySelectorAll(".filter-btn");
+
+    buttons.forEach(btn => {
+      btn.classList.remove("active-btn");
+    });
+
+    button.classList.add("active-btn");
+  }
+
+  /* =========================
+     MODAL ÖFFNEN
+  ========================= */
+
+  function openModal(id) {
+
+    const item =
+            alleLaborwerte.find(
+                    wert => wert.id === id
+            );
+
+    if (!item) return;
+    document.body.classList.add("modal-open");
+
+    document.getElementById("modalName")
+            .textContent = item.name;
+
+    document.getElementById("modalBeschreibung")
+            .textContent = item.beschreibung;
+
+    document.getElementById("modalEinheit")
+            .textContent = item.einheit;
+
+
+
+    const uraschenHTML = item.ursachenIds.map(id => ursachenMap.get(id))
+            .filter(Boolean)
+            .map(ursache => `
+        <br>
+        <div class="ursache-box">
+        <strong>${ursache.typ}</strong><br>
+        ${ursache.beschreibung}
+        </div>
+    `).join("");
+    document.getElementById("modalUrsachen").innerHTML = uraschenHTML || "Keine Ursachen vorhanden.";
+    const handlungenHTML = item.handlungsempfehlungenIds.map(id => handlungenMap.get(id))
+            .filter(Boolean)
+            .map(handlung => `
+        <br>
+        <div class="handlung-box">
+        <strong>${handlung.typ}</strong><br>
+        ${handlung.beschreibung}
+        </div>
+    `).join("");
+    document.getElementById("modalHandlungen").innerHTML = handlungenHTML || "Keine Handlungsempfehlungen vorhanden.";
+    document.getElementById("modalZusatzinfo")
+            .innerHTML =
+            zusatzInfos[item.id] ||
+            "Keine Zusatzinfos vorhanden.";
+
+    document.getElementById("laborModal")
+            .classList.add("show");
+  }
+
+  /* =========================
+     MODAL SCHLIESSEN
+  ========================= */
+
+  function closeModal() {
+    document.getElementById("laborModal")
+            .classList.remove("show");
+    document.body.classList.remove("modal-open");
+  }
+
+  /* =========================
+     KLICK AUSSERHALB
+  ========================= */
+
+  window.onclick = function(event) {
+
+    const modal =
+            document.getElementById("laborModal");
+
+    if (event.target === modal) {
+
+      closeModal();
+    }
+  };
+
+  /* =========================
+     START
+  ========================= */
+
+  init();
+  function toggleMenu() { const b = document.getElementById('burger'), m = document.getElementById('mobileNav'); b.classList.toggle('open'); m.classList.toggle('open'); }
+function faq(btn) { const item = btn.closest('.faq-item'), body = item.querySelector('.faq-body'), open = item.classList.contains('open'); document.querySelectorAll('.faq-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-body').classList.remove('open'); }); if (!open) { item.classList.add('open'); body.classList.add('open'); } }
+</script>
+  <script src="fenster.js"></script>
+</body>
+  </html>

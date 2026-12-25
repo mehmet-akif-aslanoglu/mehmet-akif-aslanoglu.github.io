@@ -1,0 +1,117 @@
+/* Fenster mit den Prototypen, gebaut in fenster.ts */
+
+@media print {
+  .fenster,
+  .fenster-hinweis {
+    display: none;
+  }
+}
+
+@media screen {
+  /* Das Bild bleibt für Leute ohne JavaScript und für das PDF vom Lebenslauf in der Seite. */
+  .im-fenster {
+    display: none;
+  }
+
+  .fenster {
+    margin-top: 28px;
+    overflow: hidden;
+    border: 1px solid var(--grau);
+    border-radius: 10px;
+  }
+
+  .fenster-leiste {
+    display: flex;
+    gap: 4px 18px;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--grau);
+    background: var(--karton);
+    font-size: 1rem;
+  }
+
+  .fenster-punkte {
+    display: flex;
+    gap: 6px;
+  }
+
+  .fenster-punkte i {
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--grau);
+    border-radius: 50%;
+  }
+
+  .fenster-name {
+    margin-right: auto;
+    font-weight: 600;
+  }
+
+  .fenster-leiste button,
+  .fenster-leiste a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--blau);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .fenster-leiste :focus-visible {
+    outline-offset: -4px;
+  }
+
+  .fenster-groesse {
+    display: flex;
+    gap: 8px;
+  }
+
+  .fenster-groesse [aria-pressed='true'] {
+    color: var(--schwarz);
+    text-decoration: none;
+    cursor: auto;
+  }
+
+  .fenster-schirm {
+    height: 600px;
+    overflow: hidden;
+    background: var(--karton-dunkel);
+  }
+
+  .fenster iframe {
+    display: block;
+    border: 0;
+    background: var(--papier);
+    transform-origin: 0 0;
+  }
+
+  .fenster-hinweis {
+    margin-top: 10px;
+    color: var(--grau);
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 43.7em) {
+  .fenster-leiste {
+    gap: 0 12px;
+    padding: 0 10px;
+  }
+
+  .fenster-punkte,
+  .fenster-groesse {
+    display: none;
+  }
+
+  .fenster-schirm {
+    height: min(600px, 78vh);
+  }
+}
