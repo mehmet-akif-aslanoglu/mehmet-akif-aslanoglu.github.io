@@ -623,7 +623,6 @@ footer {
 }
 
 footer p {
-  max-width: 38em;
   margin-bottom: 6px;
 }
 
@@ -708,7 +707,7 @@ footer p {
     font-size: 0.9rem;
   }
 
-  /* Sechs Reiter passen nur nebeneinander, wenn der letzte kurz ist. */
+  /* Die Reiter passen nur nebeneinander, wenn der letzte kurz ist. */
   .nur-breit {
     display: none;
   }
