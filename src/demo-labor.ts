@@ -90,7 +90,7 @@ function schreibe(zahl: number, stellen: number): string {
 }
 
 const VORLAGE = `
-  <h4>Zum Ausprobieren</h4>
+  <h4>LabExplain zum Ausprobieren</h4>
   <div class="demo-felder">
     <label>Laborwert <select></select></label>
     <label>Gemessener Wert
@@ -115,7 +115,7 @@ const VORLAGE = `
     Jedes Labor hat eigene Referenzbereiche, das hier ersetzt keinen Befund.
   </p>
   <p class="demo-klein">
-    Das ist eine kleine Nachbildung für diese Seite. Das echte LabExplain rechnet mit Spring Boot
+    Das ist eine kleine Nachbildung für diese Seite. Das echte LabExplain rechnete mit Spring Boot
     und einer Datenbank mit 216 Referenzbereichen, die nicht mehr online ist.
   </p>
 `;
