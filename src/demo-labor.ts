@@ -184,5 +184,6 @@ export function starteDemoLabor(): void {
   geschlecht.addEventListener('change', zeige);
 
   zeige();
-  bild.replaceWith(demo);
+  bild.before(demo);
+  bild.classList.add('labor-ersetzt'); // bleibt für das PDF vom Lebenslauf in der Seite
 }

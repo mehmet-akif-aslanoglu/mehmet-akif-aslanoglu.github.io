@@ -1,5 +1,11 @@
 /* „LabExplain zum Ausprobieren“, gebaut in demo-labor.ts. Farben und Schrift kommen aus style.css. */
 
+@media screen {
+  .labor-ersetzt {
+    display: none;
+  }
+}
+
 .demo-labor {
   margin-top: 24px;
   padding-top: 16px;
