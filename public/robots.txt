@@ -1,0 +1,3 @@
+# Der Lebenslauf soll nicht in Suchmaschinen erscheinen. Für die Seite selbst steht das in index.html.
+User-agent: *
+Disallow: /Lebenslauf_ausfuehrlich_Aslanoglu.pdf

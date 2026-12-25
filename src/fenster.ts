@@ -40,7 +40,6 @@ function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp):
   fenster.className = 'fenster';
   fenster.innerHTML = `
     <div class="fenster-leiste">
-      <span class="fenster-punkte" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="fenster-name">${name}</span>
       <span class="fenster-groesse" role="group" aria-label="Ansicht">
         <button type="button" aria-pressed="true">PC</button>
@@ -58,6 +57,11 @@ function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp):
   const schirm = fenster.querySelector<HTMLElement>('.fenster-schirm')!;
   const rahmen = fenster.querySelector('iframe')!;
   const [pc, handy] = fenster.querySelectorAll<HTMLButtonElement>('.fenster-groesse button');
+
+  // Der Rollbalken im Prototyp soll nicht auffälliger sein als der Prototyp.
+  rahmen.addEventListener('load', () => {
+    rahmen.contentDocument?.documentElement.style.setProperty('scrollbar-color', '#8A969D transparent');
+  });
 
   const passeAn = (): void => {
     const alsHandy = handy.getAttribute('aria-pressed') === 'true';

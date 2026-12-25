@@ -201,16 +201,21 @@ function verbindeReglerUndKnopf(schreiber: Schreiber): void {
   const anzeige = finde<HTMLOutputElement>('#herzfrequenz-anzeige');
   const knopf = finde<HTMLButtonElement>('#ekg-knopf');
 
-  const uebernimmWert = (): void => {
-    schreiber.herzfrequenz = regler.valueAsNumber;
+  const zeigeWert = (): void => {
     anzeige.textContent = `${regler.value}/min`;
+  };
+
+  const uebernimmWert = (): void => {
+    zeigeWert();
+    schreiber.herzfrequenz = regler.valueAsNumber;
     canvas.ariaLabel = `Synthetisches EKG, Ableitung II, ${regler.value} Schläge pro Minute`;
   };
 
   uebernimmWert(); // Firefox stellt den Regler nach dem Neuladen wieder her.
   regler.addEventListener('input', () => {
     if (schreiber.eingefroren) {
-      return; // der neue Wert gilt erst ab „Weiter“
+      zeigeWert(); // Die Kurve bleibt stehen und übernimmt den Wert erst mit „Weiter“.
+      return;
     }
     uebernimmWert();
     if (schreiber.angehalten) {

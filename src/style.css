@@ -8,6 +8,7 @@
   --schwarz: #000000;       /* Text, EKG-Linie, Linien zwischen Gruppen */
   --grau: #46525A;          /* Feldnamen, Zeiträume, Nebentext */
   --linie: #C9D1D6;         /* feine Linien in Feldern und Tabelle */
+  --zeile: #EEF3F5;         /* klickbare Zeile unter der Maus */
   --raster-fein: #F9DAD6;   /* EKG-Papier, jeder Millimeter */
   --raster-stark: #EFA9A1;  /* EKG-Papier, alle 5 Millimeter */
   --blau: #1D3EA6;          /* nur für Klickbares, wie Kugelschreiber */
@@ -25,6 +26,7 @@
 html {
   scroll-padding-top: 40px;
   text-size-adjust: 100%;
+  scrollbar-color: #6F7F88 var(--karton);
 }
 
 body {
@@ -132,13 +134,6 @@ button {
   }
 }
 
-/* Drucken geht nur mit JavaScript. Ohne wären Knopf und Reiter tot. */
-@media (scripting: none) {
-  .nur-mit-js {
-    display: none !important;
-  }
-}
-
 /* Blätter */
 
 .blatt {
@@ -187,7 +182,8 @@ button {
 
 .kopfblatt .untertitel {
   margin-top: 14px;
-  font-size: 1.35rem;
+  font-size: 1.45rem; /* wie h3 */
+  line-height: 1.35;
 }
 
 .kopfblatt .felder {
@@ -235,6 +231,28 @@ h3 + .felder {
 
 .verlauf a {
   font-weight: inherit;
+}
+
+/* Bei den Projekten ist die ganze Zeile klickbar, nicht nur der Name. */
+@media screen {
+  .verlauf > div {
+    position: relative;
+  }
+
+  .verlauf a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media screen and (hover: hover) {
+  .verlauf > div:has(a):hover {
+    background: var(--zeile);
+    box-shadow:
+      -12px 0 var(--zeile),
+      12px 0 var(--zeile);
+  }
 }
 
 /* Befunde */
@@ -338,7 +356,7 @@ figcaption {
     border-radius: 7px 7px 0 0;
     background: var(--karton);
     color: var(--schwarz);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 400;
     text-align: left;
     text-decoration: none;
@@ -435,14 +453,6 @@ figcaption {
   }
 }
 
-/* PDF-Export */
-
-#drucken {
-  margin: -8px 0;
-  padding: 8px 0; /* Tippfläche für den Finger */
-  text-align: left;
-}
-
 /* Laborbogen */
 
 .labor {
@@ -482,14 +492,6 @@ figcaption {
   .labor td:nth-child(2) {
     white-space: nowrap;
   }
-}
-
-/* Der Satz unter der Tabelle ist eine Erklärung wie der Satz unter einem Bild. */
-.labor + p {
-  max-width: none;
-  margin-top: 12px;
-  color: var(--grau);
-  font-size: 1rem;
 }
 
 /* EKG-Streifen */
@@ -600,7 +602,7 @@ figcaption {
   border-radius: 0 7px 7px 0;
   background: var(--karton-dunkel);
   color: var(--schwarz);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.2;
   text-decoration: none;
