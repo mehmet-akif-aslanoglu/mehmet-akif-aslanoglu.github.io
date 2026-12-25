@@ -1,8 +1,10 @@
+import { starteDemoPriodrop } from './demo-priodrop.ts';
 import { starteDrucken } from './drucken.ts';
 import { starteEkg } from './ekg-streifen.ts';
 import { starteRegister } from './register.ts';
 import { starteSchublade } from './schublade.ts';
 
+starteDemoPriodrop();
 starteSchublade(); // vor dem Register, weil sich dadurch die Höhe der Seite ändert
 starteDrucken(); // auch vor dem Register, weil dabei ein Reiter wegfallen kann
 starteRegister();
