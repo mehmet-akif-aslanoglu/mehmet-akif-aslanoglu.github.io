@@ -1,4 +1,5 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
+@import './demo-rhythmen.css';
 
 :root {
   --karton: #CBD8DF;        /* Hintergrund, der Aktendeckel */
