@@ -49,17 +49,6 @@
     outline-offset: -4px;
   }
 
-  .fenster-groesse {
-    display: flex;
-    gap: 8px;
-  }
-
-  .fenster-groesse [aria-pressed='true'] {
-    color: var(--schwarz);
-    text-decoration: none;
-    cursor: auto;
-  }
-
   .fenster-schirm {
     height: 600px;
     overflow: hidden;
@@ -84,10 +73,6 @@
   .fenster-leiste {
     gap: 0 12px;
     padding: 0 10px;
-  }
-
-  .fenster-groesse {
-    display: none;
   }
 
   .fenster-schirm {

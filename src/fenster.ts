@@ -32,7 +32,6 @@ const PROTOTYPEN: Prototyp[] = [
 ];
 
 const PC_BREITE = 1200; // so breit glaubt der Prototyp zu sein, angezeigt wird er verkleinert
-const HANDY_BREITE = 390;
 
 function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp): void {
   const adresse = `/prototypen/${id}/${seite}`;
@@ -41,10 +40,6 @@ function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp):
   fenster.innerHTML = `
     <div class="fenster-leiste">
       <span class="fenster-name">${name}</span>
-      <span class="fenster-groesse" role="group" aria-label="Ansicht">
-        <button type="button" aria-pressed="true">PC</button>
-        <button type="button" aria-pressed="false">Handy</button>
-      </span>
       <button type="button" class="fenster-neu">Neu starten</button>
       <a href="${adresse}" target="_blank">Groß öffnen</a>
     </div>
@@ -56,7 +51,6 @@ function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp):
 
   const schirm = fenster.querySelector<HTMLElement>('.fenster-schirm')!;
   const rahmen = fenster.querySelector('iframe')!;
-  const [pc, handy] = fenster.querySelectorAll<HTMLButtonElement>('.fenster-groesse button');
 
   // Der Rollbalken im Prototyp soll nicht auffälliger sein als der Prototyp.
   rahmen.addEventListener('load', () => {
@@ -64,24 +58,15 @@ function baueFenster(bild: HTMLElement, { id, name, seite, hinweis }: Prototyp):
   });
 
   const passeAn = (): void => {
-    const alsHandy = handy.getAttribute('aria-pressed') === 'true';
     const platz = schirm.clientWidth;
     // Auf einem Handy gibt es nichts zu verkleinern, dort füllt der Prototyp die Breite.
-    const breite = platz < 600 ? platz : alsHandy ? HANDY_BREITE : PC_BREITE;
+    const breite = platz < 600 ? platz : PC_BREITE;
     const faktor = Math.min(1, platz / breite);
     rahmen.style.width = `${breite}px`;
     rahmen.style.height = `${schirm.clientHeight / faktor}px`;
     rahmen.style.transform = `scale(${faktor})`;
-    rahmen.style.marginLeft = `${(platz - breite * faktor) / 2}px`;
   };
 
-  for (const knopf of [pc, handy]) {
-    knopf.addEventListener('click', () => {
-      pc.setAttribute('aria-pressed', String(knopf === pc));
-      handy.setAttribute('aria-pressed', String(knopf === handy));
-      passeAn();
-    });
-  }
   // replace, damit die Zurück-Taste nicht im Fenster hängen bleibt
   fenster.querySelector('.fenster-neu')!.addEventListener('click', () => rahmen.contentWindow?.location.replace(adresse));
 
