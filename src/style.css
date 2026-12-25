@@ -157,8 +157,31 @@ button {
   margin-top: 44px;
 }
 
+/* Der Name geht über die ganze Breite, darunter steht rechts das Foto. */
 .kopfblatt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 40px;
   padding: 40px 56px;
+}
+
+.kopfblatt h1 {
+  grid-column: 1 / -1;
+}
+
+.kopfblatt .felder {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+.portraet {
+  grid-row: 2 / 4;
+  grid-column: 2;
+  align-self: end; /* schließt unten mit den Feldern ab */
+  width: 144px;
+  height: auto;
+  border: 1px solid var(--linie);
 }
 
 .kopfblatt .untertitel {
@@ -645,6 +668,22 @@ footer p {
     padding: 26px 18px;
   }
 
+  .kopfblatt {
+    column-gap: 16px;
+  }
+
+  .kopfblatt .untertitel {
+    grid-column: 1 / -1;
+  }
+
+  /* Nur neben den Feldern, sonst bricht der Untertitel um. */
+  .portraet {
+    grid-row: 3;
+    align-self: start;
+    width: min(96px, 21vw);
+    margin-top: 26px;
+  }
+
   .ekg-leiste,
   footer {
     width: calc(100% - 36px);
@@ -753,6 +792,10 @@ footer p {
 
   .kopfblatt .untertitel {
     margin-top: 2mm;
+  }
+
+  .portraet {
+    width: 24mm;
   }
 
   .blatt > p,
