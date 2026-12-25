@@ -768,7 +768,7 @@ footer p {
     padding: 0;
     background: none;
     font-size: 9.5pt;
-    line-height: 1.4;
+    line-height: 1.3;
   }
 
   h1 {
@@ -786,7 +786,7 @@ footer p {
 
   .blatt {
     width: auto;
-    margin: 0 0 6mm;
+    margin: 0 0 4.5mm;
     padding: 0;
   }
 
@@ -805,11 +805,11 @@ footer p {
   article > p,
   .inhalt > p {
     max-width: none;
-    margin-top: 3mm;
+    margin-top: 2mm;
   }
 
   article + article {
-    margin-top: 6mm;
+    margin-top: 4mm;
   }
 
   .felder dd {
@@ -819,11 +819,11 @@ footer p {
   .felder > div,
   .labor th,
   .labor td {
-    padding-block: 0.6mm;
+    padding-block: 0.25mm;
   }
 
   .labor th[scope='rowgroup'] {
-    padding-top: 3mm;
+    padding-top: 1.5mm;
   }
 
   /* Anklicken geht auf Papier nicht, darum steht die Adresse daneben. */
@@ -838,7 +838,7 @@ footer p {
   }
 
   .ekg {
-    margin-bottom: 6mm;
+    margin-bottom: 4mm;
   }
 
   /*
