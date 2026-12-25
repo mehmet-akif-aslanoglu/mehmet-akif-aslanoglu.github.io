@@ -1,4 +1,5 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next';
+@import './demo-labor.css';
 
 :root {
   --karton: #CBD8DF;        /* Hintergrund, der Aktendeckel */
